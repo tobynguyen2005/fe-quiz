@@ -1,0 +1,1793 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GDQP-AN Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <style>
+:root {
+        --bg: #f4f6fb;
+        --panel: #fff;
+        --text: #172033;
+        --ink: #172033;
+        --muted: #657085;
+        --line: #dce3ef;
+        --brand: #2563eb;
+        --blue: #2563eb;
+        --brand-soft: #eaf1ff;
+        --ok: #15803d;
+        --ok-soft: #e9f8ef;
+        --bad: #b91c1c;
+        --bad-soft: #fff0f0;
+        --warn: #a16207;
+        --warn-soft: #fff8df;
+        --shadow: 0 16px 42px rgba(26,42,74,.09)
+    }
+        * {
+            box-sizing: border-box
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial,"Segoe UI",system-ui,sans-serif;
+            color: var(--text);
+            background: var(--bg)
+        }
+        button,input,select {
+            font: inherit
+        }
+        button {
+            border: 0;
+            cursor: pointer;
+            transition: background-color .16s,color .16s,box-shadow .16s,transform .16s
+        }
+        button:hover:not(:disabled) {
+            filter: brightness(.96);
+            box-shadow: 0 2px 8px rgba(26,42,74,.12)
+        }
+        button:active:not(:disabled) {
+            transform: translateY(1px)
+        }
+        button:disabled {
+            cursor: not-allowed;
+            opacity: .6
+        }
+        .app {
+            width: min(1120px,calc(100% - 28px));
+            margin: 18px auto 32px
+        }
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 16px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(22,36,62,.08);
+            transition: all .2s ease
+        }
+        .back-home:hover {
+            color: var(--blue);
+            border-color: var(--blue);
+            transform: translateX(-3px)
+        }
+        .back-home i {
+            font-size: 13px
+        }
+        .controls,.exam-setup,.progress-panel,.question-card,.topbar {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: var(--shadow)
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 20px
+        }
+        .eyebrow {
+            margin: 0 0 4px;
+            color: var(--brand);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase
+        }
+        h1,h2,p {
+            margin-top: 0
+        }
+        h1 {
+            margin-bottom: 0;
+            font-size: 30px;
+            line-height: 1.15
+        }
+        .summary {
+            display: grid;
+            gap: 4px;
+            min-width: 120px;
+            text-align: right;
+            color: var(--muted)
+        }
+        .summary strong {
+            color: var(--text);
+            font-size: 18px
+        }
+        .controls {
+            display: grid;
+            grid-template-columns: minmax(0,6fr) minmax(0,3fr) minmax(100px,1fr);
+            gap: 14px;
+            align-items: end;
+            margin-top: 14px;
+            padding: 14px
+        }
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 8px;
+            width: 100%;
+            grid-column: 1/-1
+        }
+        .mode-tabs button {
+            width: 100%;
+            min-width: 0
+        }
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+        .actions button,.danger,.icon-button,.mode-tabs button,.primary,.submit {
+            min-height: 42px;
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--text);
+            background: #edf1f7;
+            font-weight: 700
+        }
+        .mode-tabs button.active,.primary,.submit {
+            color: #fff;
+            background: var(--brand)
+        }
+        .mode-tabs button.active {
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(37,99,235,.22)
+        }
+        .search,.select-wrap {
+            display: grid;
+            gap: 6px;
+            min-width: 0;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700
+        }
+        .search input,.select-wrap select {
+            width: 100%;
+            min-height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: var(--text);
+            background: #fff;
+            outline: 0
+        }
+        .search input:focus,.select-wrap select:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.14)
+        }
+        .exam-setup {
+            display: grid;
+            grid-template-columns: minmax(250px,.9fr) minmax(0,1.1fr);
+            gap: clamp(18px,3vw,34px);
+            align-items: center;
+            margin-top: 14px;
+            padding: 20px 22px;
+            border-left: 4px solid var(--brand)
+        }
+        .exam-setup-copy {
+            min-width: 0
+        }
+        .exam-setup-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 7px;
+            color: var(--brand);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .07em;
+            text-transform: uppercase
+        }
+        .exam-setup-kicker::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--brand)
+        }
+        .exam-setup h2 {
+            margin-bottom: 6px;
+            font-size: 21px;
+            line-height: 1.25
+        }
+        .exam-setup p {
+            max-width: 440px;
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5
+        }
+        .exam-setup-controls {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) auto;
+            gap: 14px;
+            align-items: end;
+            min-width: 0
+        }
+        .exam-setup-controls .select-wrap {
+            gap: 7px
+        }
+        .exam-setup-controls .select-wrap select {
+            min-height: 46px
+        }
+        #startExamBtn {
+            min-height: 46px;
+            min-width: 208px;
+            margin: 0;
+            padding: 11px 17px;
+            border-radius: 9px;
+            white-space: nowrap;
+            box-shadow: 0 3px 8px rgba(37,99,235,.18)
+        }
+        #startExamBtn:hover:not(:disabled) {
+            filter: none;
+            background: #1d4ed8;
+            box-shadow: 0 5px 12px rgba(37,99,235,.24);
+            transform: translateY(-1px)
+        }
+        .progress-panel {
+            margin-top: 14px;
+            padding: 14px
+        }
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--muted);
+            font-weight: 700
+        }
+        .progress-track {
+            height: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #e8edf5
+        }
+        #progressBar {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--brand);
+            transition: width .2s ease
+        }
+        .quiz {
+            margin-top: 14px
+        }
+        .question-card {
+            padding: 20px
+        }
+        .question-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            color: var(--muted);
+            font-weight: 800
+        }
+        .icon-button {
+            width: 44px;
+            padding: 0;
+            font-size: 24px;
+            line-height: 1
+        }
+        .icon-button.active {
+            color: #7c2d12;
+            background: #ffedd5
+        }
+        #questionText {
+            margin: 18px 0 12px;
+            font-size: 24px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            tab-size: 4
+        }
+        .note {
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--warn);
+            background: var(--warn-soft);
+            line-height: 1.5;
+            white-space: pre-line
+        }
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-top: 14px
+        }
+        .option {
+            display: grid;
+            grid-template-columns: 38px 1fr;
+            gap: 10px;
+            align-items: start;
+            width: 100%;
+            min-height: 54px;
+            border: 2px solid var(--line);
+            border-radius: 8px;
+            padding: 12px;
+            color: var(--text);
+            background: #fff;
+            text-align: left
+        }
+        .option:focus-visible,.option:hover {
+            border-color: #9bb8f5
+        }
+        .option:focus-visible {
+            outline: 3px solid rgba(37,99,235,.24);
+            outline-offset: 2px
+        }
+        .option .key {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: var(--brand);
+            background: var(--brand-soft);
+            font-weight: 800
+        }
+        .option .text {
+            padding-top: 5px;
+            line-height: 1.45;
+            white-space: pre-wrap
+        }
+        .option.selected {
+            border-color: var(--brand);
+            background: var(--brand-soft)
+        }
+        .option.correct {
+            border-color: var(--ok);
+            background: var(--ok-soft)
+        }
+        .option.correct .key {
+            color: #fff;
+            background: var(--ok)
+        }
+        .option.wrong {
+            border-color: var(--bad);
+            background: var(--bad-soft)
+        }
+        .option.wrong .key {
+            color: #fff;
+            background: var(--bad)
+        }
+        .feedback {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            line-height: 1.45
+        }
+        .feedback.ok {
+            color: var(--ok);
+            background: var(--ok-soft)
+        }
+        .feedback.bad {
+            color: var(--bad);
+            background: var(--bad-soft)
+        }
+        .feedback.info {
+            color: var(--brand);
+            background: var(--brand-soft)
+        }
+        .actions {
+            justify-content: space-between;
+            margin-top: 14px
+        }
+        .actions button {
+            flex: 1
+        }
+        .danger,.submit {
+            width: 100%;
+            margin-top: 10px;
+            font-size: 16px
+        }
+        .danger {
+            color: var(--bad);
+            background: var(--bad-soft)
+        }
+        .side-nav-button {
+            position: fixed;
+            top: 50%;
+            z-index: 20;
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 72px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--brand);
+            background: rgba(255,255,255,.94);
+            box-shadow: var(--shadow);
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1;
+            transform: translateY(-50%)
+        }
+        .side-nav-button:focus-visible,.side-nav-button:hover {
+            border-color: #9bb8f5;
+            background: var(--brand-soft)
+        }
+        .side-nav-button:focus-visible {
+            outline: 3px solid rgba(37,99,235,.24);
+            outline-offset: 2px
+        }
+        .side-nav-button:disabled {
+            opacity: .35;
+            cursor: not-allowed
+        }
+        .side-nav-button.left {
+            left: 12px
+        }
+        .side-nav-button.right {
+            right: 12px
+        }
+        .shortcut-note {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 18;
+            width: min(240px,calc(100vw - 24px));
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: var(--muted);
+            background: rgba(255,255,255,.96);
+            box-shadow: var(--shadow);
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.45
+        }
+        .shortcut-note-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--text);
+            font-size: 13px
+        }
+        .shortcut-note-toggle {
+            min-height: 28px;
+            border-radius: 6px;
+            padding: 4px 8px;
+            color: var(--brand);
+            background: var(--brand-soft);
+            font-size: 12px;
+            font-weight: 800
+        }
+        .shortcut-note-toggle:focus-visible {
+            outline: 3px solid rgba(37,99,235,.24);
+            outline-offset: 2px
+        }
+        .shortcut-note-body {
+            display: grid;
+            gap: 3px;
+            margin-top: 6px
+        }
+        .shortcut-note.collapsed {
+            width: auto;
+            padding: 8px
+        }
+        .shortcut-note.collapsed .shortcut-note-body {
+            display: none
+        }
+        .shortcut-note kbd {
+            display: inline-grid;
+            place-items: center;
+            min-width: 22px;
+            min-height: 20px;
+            margin: 0 2px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: 1px 5px;
+            color: var(--brand);
+            background: var(--brand-soft);
+            font: inherit;
+            font-weight: 800
+        }
+        .hidden {
+            display: none !important
+        }
+@media (max-width:760px) {
+            .app {
+                width: min(100% - 18px,1120px);
+                margin-top: 10px
+            }
+            .controls,.exam-setup,.topbar {
+                grid-template-columns: 1fr
+            }
+            .exam-setup {
+                gap: 18px;
+                padding: 18px
+            }
+            .exam-setup-controls {
+                grid-template-columns: minmax(0,1fr) auto
+            }
+            #startExamBtn {
+                min-width: 190px
+            }
+            .topbar {
+                display: grid
+            }
+            .summary {
+                text-align: left
+            }
+            h1 {
+                font-size: 26px
+            }
+            #questionText {
+                font-size: 20px
+            }
+            .mode-tabs button {
+                flex: 1
+            }
+            .actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr
+            }
+            .side-nav-button {
+                width: 42px;
+                height: 58px;
+                font-size: 28px
+            }
+            .side-nav-button.left {
+                left: 6px
+            }
+            .side-nav-button.right {
+                right: 6px
+            }
+            .shortcut-note {
+                top: auto;
+                right: 6px;
+                bottom: 6px;
+                width: min(230px,calc(100vw - 12px));
+                font-size: 11px
+            }
+        }
+@media (max-width:600px) {
+            .back-home {
+                top: 12px;
+                left: 12px;
+                padding: 9px 12px;
+                font-size: 12px
+            }}
+@media (max-width:480px) {
+            .exam-setup-controls {
+                grid-template-columns: 1fr;
+                gap: 10px
+            }
+
+            #startExamBtn {
+                width: 100%;
+                min-width: 0
+            }}
+@media (max-width:420px) {
+            .controls,.exam-setup,.progress-panel,.question-card,.topbar {
+                padding: 12px
+            }
+
+            .option {
+                grid-template-columns: 34px 1fr;
+                padding: 10px
+            }
+
+            .actions {
+                grid-template-columns: 1fr
+            }}
+    </style>
+</head>
+<body>
+    <a href="./index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> <span>Quay lại</span></a>
+
+    <main class="app">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">
+                    GDQP-AN
+                </p>
+                <h1>Quiz</h1>
+            </div>
+            <div class="summary">
+                <span id="totalCount">0 câu</span>
+                <strong id="scoreSummary">0 đúng</strong>
+            </div>
+        </header>
+
+        <section class="controls" aria-label="Điều khiển màn hình">
+            <div class="mode-tabs" role="tablist" aria-label="Chế độ">
+                <button id="practiceModeBtn" class="active" type="button" role="tab" aria-selected="true">Luyện tập</button>
+                <button id="wrongModeBtn" type="button" role="tab" aria-selected="false">Câu sai</button>
+                <button id="examModeBtn" type="button" role="tab" aria-selected="false">Thi thử</button>
+            </div>
+            <label class="search">
+                <span>Tìm kiếm</span>
+                <input id="searchInput" type="search" placeholder="Nhập từ khóa, đáp án, số câu..." autocomplete="off" />
+            </label>
+            <label id="practicePartWrap" class="select-wrap">
+                <span>Part luyện tập</span>
+                <select id="practicePartSelect" aria-label="Chọn part luyện tập"></select>
+            </label>
+            <label class="select-wrap" id="filterWrap">
+                <span>Lọc</span>
+                <select id="filterSelect">
+                    <option value="all">Tất cả</option>
+                    <option value="correct">Câu đúng</option>
+                    <option value="wrong">Câu sai</option>
+                    <option value="unanswered">Chưa làm</option>
+                    <option value="bookmarked">Bookmark</option>
+                </select>
+            </label>
+        </section>
+
+        <section id="examSetup" class="exam-setup hidden" aria-label="Thi thử">
+            <div class="exam-setup-copy">
+                <span class="exam-setup-kicker">Chế độ kiểm tra</span>
+                <h2>Thi thử</h2>
+                <p>
+                    Làm toàn bộ câu hỏi trong Part đã chọn (thứ tự câu được xáo trộn). Part 1 có 54 câu, các Part còn lại 50 câu.
+                </p>
+            </div>
+            <div class="exam-setup-controls">
+                <label class="select-wrap">
+                    <span>Part thi thử</span>
+                    <select id="examPartSelect" aria-label="Chọn part thi thử"></select>
+                </label>
+                <button id="startExamBtn" class="primary" type="button">Bắt đầu thi thử</button>
+            </div>
+        </section>
+
+        <section class="progress-panel">
+            <div class="progress-meta">
+                <span id="modeLabel">Luyện tập</span>
+                <span id="progressText">0/0</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+        </section>
+
+        <section class="quiz">
+            <article class="question-card">
+                <div class="question-head">
+                    <span id="questionIndex">Câu 1</span>
+                    <button id="bookmarkBtn" class="icon-button" type="button" title="Bookmark câu này" aria-label="Bookmark câu này">☆</button>
+                </div>
+                <h2 id="questionText">Đang tải câu hỏi...</h2>
+                <p id="questionNote" class="note hidden"></p>
+                <div id="options" class="options" aria-label="Các phương án"></div>
+                <button id="checkAnswerBtn" class="submit hidden" type="button">Kiểm tra đáp án</button>
+                <div id="feedback" class="feedback hidden" role="status"></div>
+            </article>
+
+            <nav class="actions" aria-label="Chuyển câu">
+                <button id="prevBtn" type="button" title="Phím 1">1. Trước</button>
+                <button id="randomBtn" type="button" title="Phím 2">2. Random</button>
+                <button id="showAnswerBtn" type="button" title="Phím 3">3. Hiện đáp án</button>
+                <button id="nextBtn" type="button" title="Phím 4">4. Tiếp</button>
+            </nav>
+
+            <button id="submitExamBtn" class="submit hidden" type="button">Nộp bài</button>
+            <button id="resetBtn" class="danger" type="button">Reset tiến độ</button>
+        </section>
+    </main>
+
+    <button id="sidePrevBtn" class="side-nav-button left" type="button" title="Câu trước" aria-label="Câu trước">‹</button>
+    <button id="sideNextBtn" class="side-nav-button right" type="button" title="Câu tiếp" aria-label="Câu tiếp">›</button>
+
+    <aside id="shortcutNote" class="shortcut-note" aria-label="Hướng dẫn phím nhanh">
+        <div class="shortcut-note-head">
+            <strong>Phím nhanh</strong>
+            <button id="shortcutNoteToggle" class="shortcut-note-toggle" type="button" aria-expanded="true">Thu gọn</button>
+        </div>
+        <div id="shortcutNoteBody" class="shortcut-note-body">
+            <div>
+                <kbd>←</kbd> Trước · <kbd>→</kbd> Tiếp
+            </div>
+            <div>
+                <kbd>↑</kbd> Random · <kbd>↓</kbd> Hiện đáp án
+            </div>
+            <div>
+                <kbd>1</kbd> Trước · <kbd>2</kbd> Random · <kbd>3</kbd> Đáp án · <kbd>4</kbd> Tiếp
+            </div>
+            <div>
+                <kbd>A</kbd>–<kbd>D</kbd> Chọn đáp án
+            </div>
+            <div>
+                <kbd>Enter</kbd> Xác nhận (nhiều đáp án) · Chuyển câu khi đã trả lời
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        /* ============================================================
+   DỮ LIỆU
+   Mỗi câu: [câu hỏi, [A, B, C, D], "đáp án đúng", "đáp án chấp nhận thêm (tùy chọn)"]
+   Mỗi học phần/chuyên đề: firstPart = số câu của Part 1, partSize = số câu của các Part còn lại.
+   Thêm chuyên đề mới: push thêm 1 object vào CHAPTERS.
+   ============================================================ */
+        const CHAPTERS = [{
+            name: "Học phần 1",
+            firstPart: 54,
+            partSize: 50,
+            items: [
+                ["Anh (Chị) cho biết vị trí môn học Giáo dục quốc phòng và an ninh là gì?",
+                    ["Là môn học điều kiện thuộc khối các môn học chung trong chương trình đào tạo trung cấp, cao đẳng.",
+                        "Là môn học bắt buộc thuộc khối các môn học chung trong chương trình đào tạo trung cấp, cao đẳng.",
+                        "Là môn học điều kiện, bắt buộc thuộc khối các môn học chung trong chương trình đào tạo trung cấp, cao đẳng.",
+                        "Cả 3 đáp án trên."],
+                    "C"],
+                ["Anh (Chị) cho biết đối tượng nghiên cứu của môn học Giáo dục quốc phòng - an ninh là gì?",
+                    ["Nghiên cứu về quan điểm cơ bản có tính lí luận của Đảng về đường lối quân sự.",
+                        "Nghiên cứu xây dựng thế trận quốc phòng toàn dân gắn với thế trận an ninh nhân dân, xây dựng lực lượng vũ trang nhân dân.",
+                        "Nghiên cứu kiến thức cơ bản về phòng thủ dân sự, rèn luyện kỹ năng quân sự, sẵn sàng tham gia bảo vệ Tổ quốc.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết quá trình nghiên cứu, phát triển Giáo dục quốc phòng - an ninh phải nắm vững và vận dụng đúng đắn các quan điểm tiếp cận khoa học nào?",
+                    ["Quan điểm hệ thống, quan điểm lịch sử, logic, quan điểm thực tiễn.",
+                        "Quan điểm khách quan, quan điểm lịch sử, logic, quan điểm thực tiễn.",
+                        "Quan điểm khách quan, toàn diện; quan điểm lịch sử, logic, quan điểm thực tiễn.",
+                        "Cả 3 đáp án trên đều sai."],
+                    "A"],
+                ["Anh (Chị) cho biết cơ sở phương pháp luận chung nhất của việc nghiên cứu Giáo dục quốc phòng - an ninh là gì?",
+                    ["Lý luận chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh.",
+                        "Lý luận chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh, đường lối, quan điểm của Đảng ta.",
+                        "Học thuyết Mác - Lênin và tư tưởng Hồ Chí Minh.",
+                        "Tư tưởng Mác - Lênin và Chủ tịch Hồ Chí Minh."],
+                    "C"],
+                ["Anh (Chị) cho biết trong nghiên cứu xây dựng, phát triển nội dung Giáo dục quốc phòng - an ninh với tư cách là một bộ môn khoa học cần chú ý sử dụng kết hợp mấy phương pháp nghiên cứu?",
+                    ["2",
+                        "3",
+                        "4",
+                        "5"],
+                    "B"],
+                ["Anh (Chị) điền cụm từ thích hợp vào đáp án đúng?",
+                    ["Môn học Giáo dục quốc phòng - an ninh nhằm giúp sinh viên thực hiện mục tiêu “hoàn thiện và bồi dưỡng nhân cách, nhân cách của công dân, đáp ứng yêu cầu của sự nghiệp xây dựng và bảo vệ Tổ quốc”.",
+                        "Môn học Giáo dục quốc phòng - an ninh nhằm giúp sinh viên thực hiện mục tiêu “hình thành và bồi dưỡng nhân cách, đạo đức của công dân, đáp ứng yêu cầu của sự nghiệp cách mạng”.",
+                        "Môn học Giáo dục quốc phòng - an ninh nhằm giúp sinh viên thực hiện mục tiêu “hình thành và bồi dưỡng nhân cách, năng lực của công dân, đáp ứng yêu cầu của sự nghiệp đổi mới, CNH, HĐH đất nước”.",
+                        "Môn học Giáo dục quốc phòng - an ninh nhằm giúp sinh viên thực hiện mục tiêu “hình thành và bồi dưỡng nhân cách, phẩm chất và năng lực của công dân, đáp ứng yêu cầu của sự nghiệp xây dựng và bảo vệ Tổ quốc”."],
+                    "D"],
+                ["Anh (Chị) cho biết nội dung chương trình môn học Giáo dục quốc phòng - an ninh theo Thông tư số 05/2020/TT-BGDĐT ngày 18/03/2020 cho sinh viên gồm có mấy học phần?",
+                    ["3",
+                        "4",
+                        "5",
+                        "6"],
+                    "B"],
+                ["Anh (Chị) cho biết chương trình Giáo dục quốc phòng - an ninh trình độ trung cấp, cao đẳng ban hành theo Thông tư nào hiện nay?",
+                    ["Thông tư số 29/2012/TT-BGDĐT ngày 12-9-2012 của Bộ trưởng Bộ Giáo dục và Đào tạo.",
+                        "Thông tư số 30/2012/TT-BGDĐT ngày 12-9-2012 của Bộ trưởng Bộ Giáo dục và Đào tạo.",
+                        "Thông tư số 31/2012/TT-BGDĐT ngày 12-9-2012 của Bộ trưởng Bộ Giáo dục và Đào tạo.",
+                        "Thông tư số 05/2020/TT-BGDĐT ngày 18-03-2020 của Bộ trưởng Bộ Giáo dục và Đào tạo."],
+                    "D"],
+                ["Anh (Chị) cho biết điều kiện nào để sinh viên được dự thi kết thúc học phần?",
+                    ["Sinh viên có đủ số lần kiểm tra đạt từ 5 điểm trở lên và chấp hành nghiêm kỷ luật của nhà trường.",
+                        "Sinh viên có đủ số lần kiểm tra, mỗi lần kiểm tra đạt từ 5 điểm trở lên và có đủ 80% thời gian có mặt trên lớp sẽ được dự thi kết thúc học phần lần thứ nhất.",
+                        "Có đủ 80% thời gian có mặt trên lớp và chấp hành nghiêm kỷ luật của nhà trường.",
+                        "Mỗi lần kiểm tra đạt từ 5 điểm trở lên và có đủ 80% thời gian có mặt trên lớp."],
+                    "B"],
+                ["Anh (Chị) cho biết sau khi học xong môn học Giáo dục quốc phòng - an ninh người học cần đạt được về kiến thức là gì?",
+                    ["Trình bày được những nội dung cơ bản về chiến lược “Diễn biến hòa bình”, bạo loạn lật đổ của các thế lực thù địch đối với Việt Nam; xây dựng lực lượng dân quân tự vệ, dự bị động viên; xây dựng và bảo vệ chủ quyền lãnh thổ, biên giới quốc gia.",
+                        "Trình bày được những nội dung cơ bản về dân tộc và tôn giáo; phòng chống tội phạm và tệ nạn xã hội; đường lối quan điểm của Đảng, chính sách, pháp luật của Nhà nước về an ninh chính trị, kinh tế, văn hóa, tư tưởng; xây dựng lực lượng vũ trang nhân dân Việt Nam.",
+                        "Trình bày được một số nội dung cơ bản về đội ngũ đơn vị cấp tiểu đội, đội ngũ chiến thuật, tính năng, cấu tạo và cách thức sử dụng của một số loại vũ khí bộ binh thông thường; kỹ thuật cấp cứu ban đầu, thường dùng lời nói trong chiến đấu của Đảng và Nhà nước về kết hợp phát triển kinh tế - xã hội với tăng cường, củng cố quốc phòng - an ninh.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết nền quốc phòng toàn dân là gì?",
+                    ["Là sức mạnh quốc phòng của đất nước được xây dựng trên nền tảng nhân lực, vật lực, tinh thần mang tính chất toàn dân, toàn diện, độc lập, tự chủ, tự cường.",
+                        "Là sức mạnh quốc phòng của đất nước được xây dựng trên nền tảng nhân lực, vật lực mang tính chất toàn dân, toàn diện, độc lập, tự chủ, tự cường.",
+                        "Là sức mạnh quốc phòng của đất nước được xây dựng trên nền tảng tinh thần mang tính chất toàn dân, toàn diện, độc lập, tự chủ, tự cường.",
+                        "Cả 3 đáp án trên đều sai."],
+                    "A"],
+                ["Anh (Chị) cho biết An ninh nhân dân là gì?",
+                    ["Là sự nghiệp của toàn dân, do nhân dân tiến hành, lực lượng an ninh nhân dân (công an nhân dân) làm nòng cốt dưới sự lãnh đạo của Đảng và sự quản lí của Nhà nước.",
+                        "Kết hợp phong trào toàn dân bảo vệ an ninh Tổ quốc với các biện pháp nghiệp vụ của lực lượng chuyên trách, nhằm đập tan mọi âm mưu và hành động xâm phạm an ninh quốc gia và trật tự an toàn xã hội, cùng với quốc phòng toàn dân bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa.",
+                        "Là bộ phận của lực lượng vũ trang Việt Nam có vai trò nòng cốt trong sự nghiệp bảo vệ an ninh quốc gia, có nhiệm vụ: Đấu tranh làm thất bại mọi âm mưu hoạt động xâm phạm an ninh quốc gia, bảo vệ chế độ xã hội chủ nghĩa, bảo vệ Đảng, chính quyền, các lực lượng vũ trang và nhân dân.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết xây dựng nền quốc phòng toàn dân, an ninh nhân dân có vị trí như thế nào trong sự nghiệp xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa?",
+                    ["Quan trọng.",
+                        "Quan trọng, trung tâm.",
+                        "Quan trọng, then chốt.",
+                        "Cả 3 đáp án trên đều sai."],
+                    "C"],
+                ["Anh (Chị) cho biết củng cố quốc phòng, an ninh, bảo vệ Tổ quốc là nhiệm vụ gì của Đảng, Nhà nước và Nhân dân ta?",
+                    ["Trọng yếu.",
+                        "Cơ bản, lâu dài.",
+                        "Trọng yếu, thường xuyên.",
+                        "Cả A và B đều đúng."],
+                    "C"],
+                ["Anh (Chị) cho biết nền quốc phòng toàn dân, an ninh nhân dân của ta có những đặc trưng gì?",
+                    ["Nền quốc phòng toàn dân, an ninh nhân dân chỉ có mục đích duy nhất là tự vệ chính đáng. Đó là nền quốc phòng, an ninh vì dân, của dân và do toàn dân tiến hành.",
+                        "Nền quốc phòng toàn dân, an ninh nhân dân chỉ có mục đích duy nhất là tự vệ chính đáng. Đó là nền quốc phòng, an ninh có sức mạnh tổng hợp do nhiều yếu tố tạo thành.",
+                        "Đó là nền quốc phòng, an ninh vì dân, của dân và do toàn dân tiến hành. Đó là nền quốc phòng, an ninh được xây dựng toàn diện và từng bước hiện đại.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết mục đích duy nhất của nền quốc phòng toàn dân, an ninh nhân dân là gì?",
+                    ["Tự vệ chính đáng.",
+                        "Đánh bại mọi kẻ thù xâm lược.",
+                        "Bảo vệ toàn dân.",
+                        "Cả 3 đáp án trên."],
+                    "A"],
+                ["Anh (Chị) cho biết sức mạnh tổng hợp của nền quốc phòng toàn dân, an ninh nhân dân do những yếu tố nào tạo thành?",
+                    ["Yếu tố chính trị.",
+                        "Yếu tố kinh tế.",
+                        "5 yếu tố văn hóa tư tưởng, khoa học, quân sự…",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết xây dựng nền quốc phòng, an ninh toàn diện phải đối với xây dựng nền quốc phòng, an ninh hiện đại là yêu cầu như thế nào?",
+                    ["Thường xuyên, liên tục.",
+                        "Tất yếu khách quan.",
+                        "Cơ bản, thiết thực.",
+                        "Mang tính chủ quan."],
+                    "B"],
+                ["Anh (Chị) cho biết mục đích xây dựng nền quốc phòng toàn dân, an ninh nhân dân vững mạnh hiện nay?",
+                    ["Tạo sức mạnh tổng hợp của đất nước về chính trị, quân sự, an ninh để giữ vững hòa bình, ổn định, đẩy lùi, ngăn chặn nguy cơ chiến tranh, sẵn sàng đánh thắng chiến tranh xâm lược dưới mọi hình thức và quy mô.",
+                        "Tạo sức mạnh tổng hợp của đất nước cả về chính trị, quân sự, an ninh, kinh tế, văn hóa xã hội, khoa học, công nghệ để giữ vững hòa bình, ổn định, đẩy lùi, ngăn chặn nguy cơ chiến tranh, sẵn sàng đánh thắng chiến tranh xâm lược dưới mọi hình thức và quy mô. Đồng thời, tạo thế chủ động cho sự nghiệp xây dựng và bảo vệ Tổ quốc.",
+                        "Tạo sức mạnh tổng hợp của đất nước cả về chính trị, quân sự, an ninh, kinh tế để giữ vững hòa bình, ổn định, đẩy lùi, ngăn chặn nguy cơ chiến tranh, sẵn sàng đánh thắng chiến tranh xâm lược dưới mọi hình thức và quy mô. Đồng thời, tạo thế chủ động cho sự nghiệp xây dựng và bảo vệ Tổ quốc.",
+                        "Tạo sức mạnh tổng hợp của đất nước về chính trị, quân sự, an ninh, kinh tế, văn hóa xã hội, khoa học, công nghệ để giữ vững hòa bình, ổn định, đẩy lùi, ngăn chặn nguy cơ chiến tranh, sẵn sàng đánh thắng chiến tranh xâm lược dưới mọi hình thức và quy mô."],
+                    "D"],
+                ["Anh (Chị) cho biết nội dung bảo vệ vững chắc độc lập chủ quyền, thống nhất, toàn vẹn lãnh thổ là gì?",
+                    ["Bảo vệ chủ quyền mọi vùng đất, vùng trời, vùng biển, hải đảo và thềm lục địa thiêng liêng của Tổ quốc, kiên quyết đập tan mọi âm mưu và hành động xâm phạm chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc.",
+                        "Bảo vệ mục tiêu, con đường đi lên chủ nghĩa xã hội.",
+                        "Kiên quyết đấu tranh chống lại và làm vô hiệu hóa mọi âm mưu và hành động chống phá của các thế lực phản động ở trong nước và thế giới đi ngược lại mục tiêu nguyện vọng của nhân dân.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết nội dung bảo vệ Đảng, Nhà nước, nhân dân và chế độ xã hội chủ nghĩa là gì?",
+                    ["Bảo vệ nền tảng tư tưởng chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh, cương lĩnh, đường lối, nguyên tắc, Điều lệ Đảng; bảo vệ Hiến pháp, pháp luật, chính sách của Nhà nước.",
+                        "Bảo vệ các tổ chức Đảng, chính quyền, đoàn thể chính trị xã hội; bảo vệ tính mạng, tài sản, quyền làm chủ của nhân dân.",
+                        "Kiên định với mục tiêu độc lập dân tộc gắn liền với chủ nghĩa xã hội mà Đảng, Bác Hồ và nhân dân ta đã lựa chọn.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết nội dung cơ bản bảo vệ lợi ích quốc gia dân tộc là gì?",
+                    ["Bảo vệ vị thế, uy tín, quyền bình đẳng của nước ta trên trường quốc tế: Bảo vệ lợi ích quốc gia dân tộc trên tất cả các lĩnh vực và trong tất cả các mối quan hệ quốc tế. Kiên quyết đấu tranh không khoan nhượng với tất cả những lực lượng và những hành động làm tổn hại đến lợi ích quốc gia dân tộc.",
+                        "Bảo vệ vị thế, uy tín, quyền bình đẳng của nước ta trên trường quốc tế: Bảo vệ lợi ích quốc gia dân tộc trên tất cả các lĩnh vực và trong tất cả các mối quan hệ quốc tế. Bảo vệ các tổ chức Đảng, chính quyền, đoàn thể chính trị xã hội; bảo vệ tính mạng, tài sản, quyền làm chủ của nhân dân.",
+                        "Bảo vệ các tổ chức Đảng, chính quyền, đoàn thể chính trị xã hội; bảo vệ tính mạng, tài sản, quyền làm chủ của nhân dân. Kiên quyết đấu tranh không khoan nhượng với tất cả những lực lượng và những hành động làm tổn hại đến lợi ích quốc gia dân tộc.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết nội dung bảo vệ nền văn hóa tiên tiến đậm đà bản sắc dân tộc là gì?",
+                    ["Là giữ gìn, phát huy các di sản văn hóa, các giá trị văn học, nghệ thuật, thuần phong, mỹ tục.",
+                        "Là giữ gìn, phát huy tiếng nói, chữ viết của các dân tộc.",
+                        "Là giữ gìn, phát huy các di sản văn hóa, các giá trị văn học, nghệ thuật, thuần phong, mỹ tục, đồng thời làm phong phú thêm truyền thống, bản sắc văn hóa tốt đẹp của dân tộc ta.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết nội dung giữ vững ổn định chính trị để phát triển đất nước theo định hướng xã hội chủ nghĩa là gì?",
+                    ["Phải bảo vệ, giữ vững môi trường ổn định chính trị lâu dài từ bên trong để phát triển kinh tế - xã hội.",
+                        "Xử lý nghiêm minh, kiên quyết với những người có tinh thần chống đối, đi ngược lại lợi ích quốc gia dân tộc.",
+                        "Không để xảy ra bạo loạn chính trị và “tự diễn biến”.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết nhiệm vụ xây dựng nền quốc phòng toàn dân, an ninh nhân dân vững mạnh hiện nay là gì?",
+                    ["Xây dựng lực lượng quốc phòng, an ninh đáp ứng yêu cầu bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa. Đồng thời, là xây dựng lực lượng chính trị và lực lượng vũ trang nhân dân đáp ứng yêu cầu của quốc phòng an ninh, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.",
+                        "Xây dựng lực lượng quốc phòng, an ninh đáp ứng yêu cầu bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa. Đồng thời, xây dựng lực lượng chính trị đáp ứng yêu cầu của quốc phòng an ninh, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.",
+                        "Xây dựng lực lượng quốc phòng, an ninh và xây dựng lực lượng chính trị và lực lượng vũ trang nhân dân đáp ứng yêu cầu của quốc phòng an ninh, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.",
+                        "Xây dựng lực lượng quốc phòng, an ninh đáp ứng yêu cầu bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa."],
+                    "A"],
+                ["Anh (Chị) cho biết lực lượng quốc phòng, an ninh là những lực lượng nào?",
+                    ["Là lực lượng Quân đội và Công an nhân dân.",
+                        "Những con người, tổ chức và những cơ sở vật chất, tài chính đáp ứng yêu cầu của quốc phòng, an ninh.",
+                        "Là lực lượng của toàn dân, không phân biệt.",
+                        "Những con người, tổ chức phục vụ yêu cầu quốc phòng, an ninh."],
+                    "B"],
+                ["Anh (Chị) cho biết nội dung cơ bản xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?",
+                    ["Xây dựng tiềm lực chính trị, tinh thần và tiềm lực kinh tế, khoa học công nghệ.",
+                        "Xây dựng tiềm lực chính trị, tinh thần, tiềm lực kinh tế và tiềm lực quân sự, an ninh.",
+                        "Xây dựng tiềm lực chính trị, tinh thần, kinh tế, quân sự và tiềm lực khoa học, công nghệ.",
+                        "Xây dựng tiềm lực chính trị, tinh thần, kinh tế, quân sự, an ninh và tiềm lực khoa học, công nghệ."],
+                    "D"],
+                ["Anh (Chị) cho biết khái niệm tiềm lực chính trị, tinh thần trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?",
+                    ["Là khả năng về chính trị, tinh thần có thể huy động tạo nên sức mạnh để thực hiện nhiệm vụ quốc phòng, an ninh.",
+                        "Là khả năng về chính trị, tinh thần sẵn có tạo nên sức mạnh để thực hiện nhiệm vụ quốc phòng, an ninh.",
+                        "Là khả năng về chính trị, tinh thần, quân sự sẵn có tạo nên sức mạnh để thực hiện nhiệm vụ quốc phòng, an ninh.",
+                        "Là khả năng về chính trị, tinh thần có thể huy động tạo nên sức mạnh để thực hiện nhiệm vụ quốc phòng, an ninh."],
+                    "A",
+                    "D"],
+                ["Anh (Chị) cho biết nội dung xây dựng tiềm lực chính trị, tinh thần của nền quốc phòng toàn dân, an ninh nhân dân là gì?",
+                    ["Xây dựng tình yêu quê hương đất nước, niềm tin đối với sự lãnh đạo của Đảng, quản lí của Nhà nước, đối với chế độ xã hội chủ nghĩa.",
+                        "Xây dựng hệ thống chính trị trong sạch vững mạnh, phát huy quyền làm chủ của nhân dân.",
+                        "Xây dựng khối đại đoàn kết toàn dân; nâng cao cảnh giác cách mạng; giữ vững ổn định chính trị, trật tự an toàn xã hội.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết khái niệm xây dựng tiềm lực kinh tế trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?",
+                    ["Là khả năng về kinh tế của đất nước có thể khai thác nhằm phục vụ cho quốc phòng, an ninh.",
+                        "Là khả năng về kinh tế của đất nước có thể khai thác, huy động nhằm phục vụ cho quốc phòng, an ninh.",
+                        "Là khả năng về kinh tế của đất nước sẵn có phục vụ cho quốc phòng, an ninh.",
+                        "Cả 3 đáp án trên."],
+                    "B"],
+                ["Anh (Chị) cho biết nội dung xây dựng tiềm lực kinh tế trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?",
+                    ["Đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước, xây dựng nền kinh tế độc lập, tự chủ kết hợp chặt chẽ phát triển kinh tế - xã hội với tăng cường QP-AN; phát triển công nghiệp quốc phòng, an ninh kỹ thuật hiện đại cho Quân đội và Công an.",
+                        "Kết hợp xây dựng hạ tầng cơ sở kinh tế với cơ sở hạ tầng quốc phòng, không ngừng cải thiện đời sống vật chất, tinh thần cho các lực lượng vũ trang nhân dân.",
+                        "Có kế hoạch chuyển sản xuất từ thời bình sang thời chiến và duy trì sự phát triển của nền kinh tế.",
+                        "Cả 3 đáp án trên."],
+                    "C"],
+                ["Anh (Chị) cho biết nội dung xây dựng tiềm lực khoa học, công nghệ trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?",
+                    ["Huy động tổng lực các khoa học, công nghệ quốc gia, trong đó khoa học quân sự, an ninh làm nòng cốt để nghiên cứu các vấn đề về quân sự, an ninh làm nòng cốt để có đủ điều kiện cho công tác quản lí, sửa chữa, cải tiến, sản xuất các loại vũ khí trang bị. Thực hiện tốt công tác đào tạo, bồi dưỡng, sử dụng có hiệu quả đội ngũ cán bộ khoa học kỹ thuật.",
+                        "Phối hợp giữa các ngành KH-CN trong và ngoài quân đội nghiên cứu các vấn đề về: chiến lược BV TQ, xây dựng LLVT, phát triển công nghiệp quốc phòng, khoa học quân sự Việt Nam trong điều kiện chiến tranh công nghệ cao.",
+                        "Ứng dụng, cải tiến, bảo quản, thiết kế chế tạo các loại vũ khí, phương tiện kỹ thuật quân sự theo hướng ngày càng hiện đại phù hợp với đặc trưng tác chiến, địa hình thời tiết và cách đánh của chiến tranh nhân dân Việt Nam. Nghiên cứu phòng, chống các thủ đoạn sử dụng KH-CN phá hoại của địch phù hợp…",
+                        "Cả 3 đáp án trên."],
+                    "A"],
+                ["Anh (Chị) cho biết nội dung xây dựng tiềm lực quân sự, an ninh trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?",
+                    ["Xây dựng lực lượng vũ trang nhân dân vững mạnh toàn diện. Gắn quá trình công nghiệp hóa, hiện đại hóa đất nước với quá trình tăng cường vũ khí trang bị cho các lực lượng vũ trang nhân dân.",
+                        "Xây dựng đội ngũ cán bộ trong lực lượng vũ trang nhân dân đáp ứng yêu cầu nhiệm vụ bảo vệ Tổ quốc trong tình hình mới. Bố trí lực lượng luôn đáp ứng yêu cầu chuẩn bị cho đất nước về mọi mặt, sẵn sàng động viên thời chiến. Tăng cường nghiên cứu khoa học quân sự, nghệ thuật quân sự trong chiến tranh nhân dân bảo vệ Tổ quốc hiện nay và nâng cao chất lượng giáo dục quốc phòng.",
+                        "Cả A và B đều đúng.",
+                        "Cả A và B đều sai."],
+                    "C"],
+                ["Anh (Chị) cho biết nội dung xây dựng thế trận quốc phòng toàn dân, an ninh nhân dân vững chắc là gì?",
+                    ["Phân vùng chiến lược về quốc phòng, an ninh kết hợp với vùng kinh tế trên cơ sở quy hoạch các vùng dân cư theo nguyên tắc bảo vệ đi đôi với xây dựng đất nước.",
+                        "Xây dựng hậu phương, tạo chỗ dựa vững chắc cho thế trận quốc phòng, an ninh. Xây dựng khu vực phòng thủ tỉnh (thành phố) tạo nên nền tảng của thế trận quốc phòng toàn dân, an ninh nhân dân.",
+                        "Triển khai các lực lượng trong thế trận, tổ chức phòng thủ dân sự kết hợp cải tạo địa hình với xây dựng hạ tầng và các công trình quốc phòng, an ninh.",
+                        "Cả 3 đáp án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết biện pháp chính xây dựng nền quốc phòng toàn dân, an ninh nhân dân hiện nay là gì?",
+                    ["Thường xuyên thực hiện giáo dục quốc phòng - an ninh.",
+                        "Tăng cường đầu tư, xây dựng các trung tâm giáo dục quốc phòng - an ninh trong cả nước.",
+                        "Tăng cường giáo dục lòng yêu nước cho sinh viên trong xây dựng nền quốc phòng toàn dân, an ninh nhân dân.",
+                        "Cả 3 đáp án trên."],
+                    "A"],
+                ["Anh (Chị) cho biết biện pháp chính xây dựng nền quốc phòng toàn dân, an ninh nhân dân hiện nay là gì? (2)",
+                    ["Thường xuyên tổ chức bồi dưỡng cho lực lượng làm công tác giáo dục quốc phòng - an ninh.",
+                        "Tăng cường sự lãnh đạo của Đảng, sự quản lý của Nhà nước, trách nhiệm triển khai thực hiện của các cơ quan, tổ chức và cá nhân đối với xây dựng nền quốc phòng toàn dân, an ninh nhân dân.",
+                        "Tổ chức tuyên truyền, phổ biến biện pháp luật, luật an ninh quốc gia, an ninh mạng cho toàn dân.",
+                        "Cả 3 đáp án trên."],
+                    "B"],
+                ["Anh (Chị) cho biết biện pháp chính xây dựng nền quốc phòng toàn dân, an ninh nhân dân hiện nay là gì? (3)",
+                    ["Thường xuyên quán triệt một số quan điểm cơ bản của Chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh về chiến tranh, quân đội, BVTQ; quan điểm, tư tưởng cơ bản của Đảng, Nhà nước về xây dựng nền QPTD, ANND, xây dựng LLVTND, tiến hành CTND BVTQ XHCN,… và những kiến thức quốc phòng, quân sự cần thiết.",
+                        "Tăng cường đầu tư xây dựng, trang bị vũ khí hiện đại cho lực lượng Quân đội và Công an nhân dân.",
+                        "Nâng cao ý thức, trách nhiệm công dân cho sinh viên trong xây dựng nền quốc phòng toàn dân, an ninh nhân dân.",
+                        "Cả 3 đáp án trên."],
+                    "C"],
+                ["Anh (Chị) cho biết xây dựng nền quốc phòng toàn dân, an ninh nhân dân là trách nhiệm của ai?",
+                    ["Toàn dân.",
+                        "Quân đội nhân dân.",
+                        "Công an nhân dân.",
+                        "Hệ thống Chính trị."],
+                    "A"],
+                ["Anh (Chị) cho biết văn bản nào sau đây đề cập đến vấn đề giáo dục quốc phòng - an ninh?",
+                    ["Chỉ thị 12-CT/TW ngày 03/5/2007 của Bộ Chính trị và Nghị định 116/2007/NĐ-CP ngày 10/7/2007 của Thủ tướng Chính phủ.",
+                        "Chỉ thị 13-CT/TW ngày 03/5/2007 của Bộ Chính trị và Nghị định 116/2007/NĐ-CP ngày 10/7/2007 của Thủ tướng Chính phủ.",
+                        "Chỉ thị 12-CT/TW ngày 03/5/2007 của Bộ Chính trị và Nghị định 118/2007/NĐ-CP ngày 10/7/2007 của Thủ tướng Chính phủ.",
+                        "Chỉ thị 12-CT/TW ngày 03/5/2007 của Bộ Chính trị và Nghị định 118/2017/NĐ-CP ngày 18/8/2017 của Thủ tướng Chính phủ."],
+                    "A"],
+                ["Nội dung cơ bản, quan trọng hàng đầu của phong trào toàn dân bảo vệ an ninh Tổ quốc hiện nay là gì?",
+                    ["Vận động toàn dân tham gia chương trình phòng chống tội phạm.",
+                        "Giáo dục cảnh giác cách mạng, truyền thống yêu nước, đấu tranh với kẻ thù.",
+                        "Nâng cao nhận thức cho nhân dân về âm mưu, thủ đoạn của kẻ thù.",
+                        "Vận động nhân dân chấp hành và tham gia giữ gìn trật tự xã hội."],
+                    "A"],
+                ["Quan điểm của Đảng ta về quần chúng nhân dân trong bảo vệ an ninh Tổ quốc là gì?",
+                    ["Là lực lượng cách mạng đông đảo.",
+                        "Nền tảng của đất nước, gốc rễ của dân tộc.",
+                        "Động lực cho sự phát triển của xã hội.",
+                        "Cả 3 phương án."],
+                    "D"],
+                ["Theo quan điểm của Đảng ta, tầng lớp nào là động lực chính thúc đẩy sự thay đổi và phát triển của xã hội?",
+                    ["Quần chúng nhân dân.",
+                        "Giai cấp công nông.",
+                        "Tầng lớp trí thức.",
+                        "Các thành phần kinh tế."],
+                    "A"],
+                ["Vai trò của quần chúng nhân dân trong bảo vệ an ninh Tổ quốc là gì?",
+                    ["Phát hiện, quản lý, giáo dục đối tượng phạm tội để thu hẹp tội phạm.",
+                        "Phát hiện khắc phục sơ hở, thiếu sót mà địch và tội phạm hay lợi dụng.",
+                        "Tham gia bảo vệ an ninh trật tự, giúp cơ quan chuyên trách hoàn thành tốt nhiệm vụ.",
+                        "Cả 3 phương án."],
+                    "D"],
+                ["Phong trào toàn dân bảo vệ an ninh Tổ quốc hoạt động trên hình thức nào?",
+                    ["Tự giác có tổ chức.",
+                        "Tự phát có sự tham gia của chuyên môn.",
+                        "Tự phát có tổ chức.",
+                        "Tự giác có sự tham gia của CAND."],
+                    "A"],
+                ["Nhiệm vụ của phong trào toàn dân bảo vệ ANTT là gì?",
+                    ["Phòng ngừa, phát hiện, đấu tranh tội phạm.",
+                        "Giáo dục quản lý đối tượng phạm tội.",
+                        "Giải quyết các mâu thuẫn trên địa bàn.",
+                        "Duy trì các phong trào của Đảng, Nhà nước."],
+                    "A"],
+                ["Mục tiêu của phong trào toàn dân bảo vệ ANTT là gì?",
+                    ["Bảo vệ an ninh chính trị, trật tự an toàn xã hội, tài sản nhà nước, tính mạng và tài sản của nhân dân.",
+                        "Bảo vệ ANCT, nền kinh tế, văn hóa, tính mạng, tài sản của nhân dân.",
+                        "Bảo vệ ANCT, quốc phòng an ninh, đối ngoại, đoàn kết dân tộc, tôn giáo.",
+                        "Bảo vệ ANCT, kinh tế, văn hóa, xã hội, đoàn kết các dân tộc, tôn giáo."],
+                    "D"],
+                ["Phong trào toàn dân bảo vệ ANTT giữ vị trí như thế nào trong sự nghiệp cách mạng?",
+                    ["Quan trọng, không thể thiếu.",
+                        "Tiên phong, không thể thiếu.",
+                        "Trọng tâm, trọng điểm.",
+                        "Là điều kiện để nhân dân làm chủ."],
+                    "A"],
+                ["Phong trào toàn dân bảo vệ ANTT và các phong trào cách mạng khác của Đảng ở địa phương, đơn vị có quan hệ như thế nào?",
+                    ["Khăng khít, tác động hỗ trợ nhau.",
+                        "Mật thiết để xây dựng kinh tế phát triển.",
+                        "Chặt chẽ, gắn bó nhau.",
+                        "Cùng vận động nhân dân tham gia công tác xã hội."],
+                    "A"],
+                ["Phong trào toàn dân bảo vệ ANTT có tác dụng với các phong trào khác của Đảng và địa phương như thế nào?",
+                    ["Là điều kiện phát triển các phong trào cách mạng, nhân dân.",
+                        "Là điều kiện thắng lợi cho phong trào ổn định nghĩa ở cơ sở.",
+                        "Là điều kiện thắng lợi cho phong trào xóa đói, giảm nghèo.",
+                        "Là điều kiện thắng lợi cho kinh tế, xã hội phát triển."],
+                    "A"],
+                ["Phong trào toàn dân BVANTQ giữ vị trí như thế nào trong sự nghiệp bảo vệ ANQG, giữ gìn TTATXH?",
+                    ["Chiến lược, là nền tảng cơ bản.",
+                        "Chiến lược quan trọng, là tiền đề cơ bản.",
+                        "Chiến lược, là điều kiện tiên quyết.",
+                        "Chiến lược, là điều kiện tiên quyết."],
+                    "A"],
+                ["Lực lượng nào giữ vai trò nòng cốt vận động, hướng dẫn quần chúng nhân dân thực hiện phong trào toàn dân bảo vệ an ninh Tổ quốc?",
+                    ["Công an nhân dân.",
+                        "Lực lượng vũ trang nhân dân.",
+                        "Quân đội nhân dân.",
+                        "Lực lượng vũ trang và DQTV."],
+                    "A"],
+                ["Phong trào toàn dân bảo vệ ANTT có vai trò quan trọng như thế nào tác động đến việc nâng cao ý thức tự giác của đại bộ phận quần chúng nhân dân?",
+                    ["Là động lực quan trọng.",
+                        "Là hoạt động quan trọng.",
+                        "Sự hỗ trợ đặc lực tinh thần tự giác chung.",
+                        "Cổ vũ cho ý thức của quần chúng."],
+                    "A"],
+                ["Phong trào toàn dân bảo vệ ANTT giúp lực lượng chức năng có điều kiện triển khai hiệu quả các mặt công tác nghiệp vụ thế nào?",
+                    ["Triển khai công tác sâu rộng.",
+                        "Triển khai đấu tranh rộng rãi.",
+                        "Thuận lợi vận động tuyên truyền.",
+                        "Thống nhất cao chuyên môn, nghiệp vụ."],
+                    "A"],
+                ["Hình thức hoạt động của phong trào toàn dân bảo vệ ANTT có ý nghĩa, tác dụng như thế nào trong thực hiện nhiệm vụ bảo vệ ANTT xã hội?",
+                    ["Tập hợp, thu hút, phát huy quyền làm chủ của quần chúng bảo vệ ANTT.",
+                        "Tập hợp, thu hút, phát huy khả năng của quần chúng nhân dân bảo vệ ANTT.",
+                        "Tập hợp lực lượng phòng ngừa, phát hiện đấu tranh trấn áp tội phạm.",
+                        "Tạo thế chủ động phát huy quyền làm chủ quần chúng nhân dân bảo vệ ANTT."],
+                    "A"],
+                /* ===== Part 2 (từ câu 55) ===== */
+                ["Mục đích của công tác xây dựng phong trào toàn dân bảo vệ ANTT để làm gì?",
+                    ["Phát huy sức mạnh quần chúng bảo vệ an ninh chính trị, giữ gìn trật tự ATXH.",
+                        "Phòng ngừa, phát hiện và đấu tranh với âm mưu của kẻ thù.",
+                        "Phát huy quyền làm chủ của quần chúng nhân dân ở cơ sở.",
+                        "Vận động, hướng dẫn quần chúng nhân dân bảo vệ ANTT."],
+                    "A"],
+                ["Nhiệm vụ chủ yếu của phong trào bảo vệ ANTT là gì?",
+                    ["Phòng ngừa, phát hiện, ngăn chặn, đấu tranh với tội phạm.",
+                        "Tập hợp lực lượng quần chúng tham gia bảo vệ ANTT.",
+                        "Tạo điều kiện để quần chúng nhân dân thực hiện quyền làm chủ.",
+                        "Vận động quần chúng nhân dân tích cực tham gia các phong trào."],
+                    "A"],
+                ["Đặc điểm của phong trào toàn dân bảo vệ ANTT là gì?",
+                    ["Phong trào gắn với phong trào khác của Đảng, việc thực hiện chính sách địa phương.",
+                        "Đối tượng tham gia đa dạng, liên quan đến nhiều người và mọi tầng lớp xã hội.",
+                        "Nội dung, hình thức, phương pháp phụ thuộc vào đặc điểm, tình hình địa phương.",
+                        "Tất cả các phương án."],
+                    "D"],
+                ["Một trong những đặc điểm của phong trào toàn dân bảo vệ ANTT là gì?",
+                    ["Đối tượng tham gia đa dạng, liên quan đến nhiều người và mọi tầng lớp xã hội.",
+                        "Sức mạnh và khả năng sáng tạo của quần chúng nhân dân là rất to lớn.",
+                        "Quần chúng nhân dân được tổ chức thành phong trào hoạt động cụ thể.",
+                        "Quần chúng tự giác tham gia phong trào nhiều hơn, trực tiếp và tốt hơn."],
+                    "A"],
+                ["Phong trào toàn dân bảo vệ ANTT mang tính chất gì?",
+                    ["Tính xã hội sâu sắc.",
+                        "Tính chính trị ổn định.",
+                        "Tính kinh tế to lớn.",
+                        "Tính nhân dân, tính dân tộc."],
+                    "A"],
+                ["Phương pháp xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc bao gồm?",
+                    ["Nắm tình hình và xây dựng kế hoạch phát động phong trào toàn dân bảo vệ an ninh Tổ quốc.",
+                        "Tuyên truyền, giáo dục và hướng dẫn quần chúng nhân dân thực hiện nhiệm vụ bảo vệ an ninh - trật tự.",
+                        "Phối hợp chặt chẽ các lực lượng, các ngành, các cơ quan nhà nước, các tổ chức xã hội ở địa phương để tổ chức vận động toàn dân bảo vệ an ninh trật tự.",
+                        "Tất cả các phương án."],
+                    "D"],
+                ["Yêu cầu trong công tác vận động phong trào bảo vệ ANTT?",
+                    ["Trang bị kiến thức chính trị, pháp luật, cảnh giác trước âm mưu, thủ đoạn của tội phạm.",
+                        "Phổ biến cho quần chúng nhân dân biết rõ kế hoạch của phong trào.",
+                        "Tuyên truyền cho nhân dân tích cực tự giác tham gia phong trào BVANTQ.",
+                        "Tất cả các phương án."],
+                    "D"],
+                ["Nội dung cơ bản hàng đầu trong công tác xây dựng phong trào toàn dân bảo vệ ANTT là gì?",
+                    ["Giáo dục cảnh giác cách mạng, truyền thống.",
+                        "Xây dựng và mở rộng liên kết.",
+                        "Xây dựng Đảng, chính quyền, đoàn thể.",
+                        "Vận động toàn dân tự giác phòng chống tội phạm."],
+                    "A"],
+                ["Sức mạnh to lớn của quần chúng nhân dân trong nhiệm vụ bảo vệ ANTT ở địa phương sẽ được phát huy khi nào?",
+                    ["Quần chúng được tổ chức thành phong trào cụ thể.",
+                        "Cơ quan, đơn vị, địa phương, gia đình được ổn định.",
+                        "Nhân dân được tuyên truyền, vận động hướng dẫn.",
+                        "Các tổ chức Đảng, chính quyền, đoàn thể vững mạnh."],
+                    "D"],
+                ["Để đề ra nội dung công tác thích hợp, hiệu quả trong phong trào toàn dân bảo vệ ANTT cần căn cứ vào đâu?",
+                    ["Yêu cầu, nhiệm vụ phát triển kinh tế, bảo đảm QPAN ở cơ sở.",
+                        "Mục tiêu xây dựng kinh tế, phát triển xã hội đơn vị và cơ sở.",
+                        "Vị trí vai trò công tác xây dựng phong trào toàn dân BVANTQ.",
+                        "Tính chất, đặc điểm của phong trào cách mạng ở địa phương."],
+                    "A"],
+                ["Anh (Chị) cho biết An ninh quốc gia là gì?",
+                    ["Là sự bất khả xâm phạm độc lập, chủ quyền, thống nhất toàn vẹn lãnh thổ của Tổ quốc.",
+                        "Là sự ổn định, phát triển bền vững, sự bất khả xâm phạm độc lập, chủ quyền, thống nhất toàn vẹn lãnh thổ của Tổ quốc.",
+                        "Là sự ổn định, phát triển bền vững của chế độ xã hội chủ nghĩa và Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, sự bất khả xâm phạm độc lập, chủ quyền, thống nhất toàn vẹn lãnh thổ của Tổ quốc.",
+                        "Là sự ổn định, phát triển bền vững của chế độ xã hội chủ nghĩa và Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam."],
+                    "C"],
+                ["Anh (Chị) cho biết bảo vệ an ninh quốc gia là gì?",
+                    ["Phòng ngừa và đấu tranh với các hoạt động xâm phạm an ninh quốc gia.",
+                        "Phòng ngừa, phát hiện, ngăn chặn, đấu tranh làm thất bại các hoạt động xâm hại an ninh quốc gia.",
+                        "Phát hiện, ngăn chặn đấu tranh với các hoạt động xâm phạm trật tự an toàn xã hội.",
+                        "Phòng ngừa, phát hiện, ngăn chặn, đấu tranh trấn áp tội phạm KT và chức vụ."],
+                    "B"],
+                ["Anh (Chị) cho biết những thuận lợi trong công tác bảo vệ an ninh quốc gia, giữ gìn trật tự an toàn xã hội là gì?",
+                    ["Tiềm lực và vị thế quốc tế của nước ta được tăng cường.",
+                        "Đảng Cộng sản Việt Nam có bản lĩnh chính trị vững vàng, có kinh nghiệm và đường lối lãnh đạo đúng đắn.",
+                        "Nhân dân Việt Nam có truyền thống yêu nước, đoàn kết, tin tưởng vào Đảng.",
+                        "Cả 3 phương án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết mục tiêu quan trọng bảo vệ an ninh quốc gia là gì?",
+                    ["Là các cơ quan ban ngành từ trung ương đến địa phương.",
+                        "Là các công trình quan trọng về quốc phòng – an ninh.",
+                        "Là những đối tượng, địa điểm, công trình, cơ sở về chính trị, an ninh, quốc phòng, kinh tế…",
+                        "Là những đối tượng, địa điểm, công trình, cơ sở về chính trị, quốc phòng, kinh tế, khoa học kỹ thuật, văn hóa xã hội."],
+                    "C"],
+                ["Anh (Chị) cho biết đâu là nhiệm vụ bảo vệ an ninh quốc gia?",
+                    ["Bảo vệ bí mật nhà nước và các mục tiêu quan trọng về an ninh quốc gia.",
+                        "Bảo vệ các công trình trọng điểm quốc gia trên đất liền, trên biển và trên lĩnh vực thông tin.",
+                        "Bảo vệ an ninh biên giới, phối hợp có hiệu quả hoạt động bảo vệ an ninh Quốc phòng với an ninh đối ngoại.",
+                        "Bảo vệ sự an nguy của đất nước và các mục tiêu quan trọng về an ninh của các địa phương, các bộ, ngành."],
+                    "A"],
+                ["Anh (Chị) cho biết nguyên tắc bảo vệ an ninh quốc gia?",
+                    ["Tuân thủ Hiến pháp, pháp luật, bảo đảm lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.",
+                        "Đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam, sự quản lý thống nhất của Nhà nước; huy động sức mạnh tổng hợp của hệ thống chính trị và toàn dân tộc, lực lượng chuyên trách bảo vệ an ninh quốc gia làm nòng cốt, gia đình.",
+                        "Chủ động phòng ngừa, đấu tranh làm thất bại mọi âm mưu và hoạt động xâm phạm an ninh quốc gia.",
+                        "Cả 3 phương án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết biện pháp bảo vệ an ninh quốc gia là gì?",
+                    ["Vận động quần chúng, pháp luật, ngoại giao, kinh tế, khoa học kỹ thuật, nghiệp vụ, vũ trang.",
+                        "Vận động quần chúng, pháp luật, ngoại giao, kinh tế, khoa học kỹ thuật, nghệ thuật quân sự, vũ trang.",
+                        "Vận động quần chúng, pháp luật, ngoại giao, kinh tế, kỹ thuật hình sự, gián điệp, vũ trang.",
+                        "Vận động quần chúng, pháp luật, ngoại giao, kinh tế, khoa học kỹ thuật, nghiệp vụ, vũ trang."],
+                    "A",
+                    "D"],
+                ["Anh (Chị) cho biết lực lượng chuyên trách bảo vệ an ninh quốc gia là gì?",
+                    ["Quân đội, công an, dân quân tự vệ và bộ đội biên phòng.",
+                        "Quân đội, công an, bộ đội biên phòng và cảnh sát biển.",
+                        "Quân đội, công an, lực lượng dự bị động viên và cảnh sát biển.",
+                        "Quân đội, công an, bộ đội biên phòng và lực lượng an ninh quốc gia."],
+                    "B"],
+                ["Anh (Chị) cho biết nội dung bảo vệ an ninh quốc gia là gì?",
+                    ["Bảo vệ an ninh chính trị nội bộ.",
+                        "Bảo vệ đội ngũ cán bộ, các nhà khoa học.",
+                        "Bảo vệ vững chắc chủ quyền quốc gia.",
+                        "Bảo vệ bản sắc văn hóa dân tộc."],
+                    "A"],
+                ["Anh (Chị) cho biết đối tượng đấu tranh trong công tác bảo vệ an ninh quốc gia là gì?",
+                    ["Gián điệp, phản động.",
+                        "Các tổ chức phản động ở nước ngoài.",
+                        "Bọn lợi dụng dân tộc, tôn giáo và bọn cơ hội bất mãn.",
+                        "Cả 3 phương án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết nội dung giữ gìn trật tự an toàn xã hội là gì?",
+                    ["Đấu tranh có hiệu quả với phản động ở trong nước.",
+                        "Đấu tranh phòng chống tội phạm.",
+                        "Đấu tranh chống gián điệp nước ngoài.",
+                        "Đấu tranh với các đối tượng xâm phạm trật tự xã hội."],
+                    "D"],
+                ["Anh (Chị) cho biết quan điểm của Đảng và Nhà nước ta trong công tác bảo vệ an ninh quốc gia và giữ gìn trật tự an toàn xã hội?",
+                    ["Phát huy vai trò trách nhiệm của quần chúng nhân dân trong công tác bảo vệ an ninh quốc gia và giữ gìn trật tự an toàn xã hội.",
+                        "Phát huy vai trò tác dụng của hội đồng nhân dân và ủy ban nhân dân trong công tác bảo vệ an ninh quốc gia và trật tự an toàn xã hội.",
+                        "Phát huy sức mạnh tổng hợp của cả hệ thống chính trị dưới sự lãnh đạo của Đảng, sự quản lý của nhà nước, nhân dân làm chủ, công an là lực lượng nòng cốt trong sự nghiệp bảo vệ an ninh quốc gia và giữ gìn trật tự, an toàn xã hội.",
+                        "Phát huy trách nhiệm của các cơ quan nhà nước, các tổ chức đoàn thể trong công tác bảo vệ an ninh quốc gia và giữ gìn trật tự an toàn xã hội."],
+                    "C"],
+                ["Anh (Chị) cho biết đối tượng đấu tranh trong công tác giữ gìn trật tự an toàn xã hội là gì?",
+                    ["Các đối tượng xâm phạm trật tự xã hội.",
+                        "Các đối tượng xâm phạm trật tự quản lý kinh tế và chức vụ.",
+                        "Các đối tượng về ma túy.",
+                        "Cả 3 phương án trên."],
+                    "D"],
+                ["Lực lượng nòng cốt trong bảo vệ an ninh quốc gia và trật tự an toàn xã hội là lực lượng nào?",
+                    ["Bộ đội.",
+                        "Công an.",
+                        "Dân quân tự vệ.",
+                        "Cảnh sát biển."],
+                    "B"],
+                ["Những khó khăn trong công tác bảo vệ an ninh quốc gia, giữ gìn trật tự an toàn xã hội là gì?",
+                    ["Những yếu kém trong công tác xây dựng Đảng, xây dựng hệ thống chính trị, các vấn đề kinh tế, xã hội bức xúc, mâu thuẫn trong nội bộ nhân dân…",
+                        "Các thế lực thù địch đang dùng chiến lược: “Diễn biến hòa bình”, bạo loạn lật đổ để chống phá cách mạng nước ta.",
+                        "Hoạt động xâm hại độc lập, chủ quyền, toàn vẹn lãnh thổ của ta vẫn diễn ra, đặc biệt trên Biển Đông.",
+                        "Cả 3 phương án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết trật tự an toàn xã hội là gì?",
+                    ["Trật tự, an toàn xã hội là trạng thái xã hội trong đó mọi người được sống bình yên trên các quy phạm pháp luật.",
+                        "Là trạng thái bình yên, trong đó mọi người được bình yên theo các quy định của pháp luật.",
+                        "Trật tự, an toàn xã hội là trạng thái xã hội bình yên, trong đó mọi người được sống bình yên trên cơ sở các quy phạm pháp luật.",
+                        "Là trạng thái xã hội không bình yên, trong đó mọi người được sống trên cơ sở các quy định của pháp luật."],
+                    "C"],
+                ["Anh (Chị) cho biết đấu tranh giữ gìn trật tự an toàn xã hội gồm những nội dung gì?",
+                    ["Chống tội phạm.",
+                        "Giữ gìn trật tự nơi công cộng.",
+                        "Bảo đảm trật tự an toàn giao thông.",
+                        "Cả 3 phương án trên."],
+                    "D"],
+                ["Anh (Chị) cho biết quan điểm của Đảng và Nhà nước ta về đối tác?",
+                    ["Những ai chủ trương tôn trọng độc lập, chủ quyền, thiết lập và mở rộng quan hệ hữu nghị và hợp tác bình đẳng, cùng có lợi với Việt Nam.",
+                        "Những ai tôn trọng độc lập, thiết lập và mở rộng quan hệ hữu nghị và hợp tác bình đẳng, cùng có lợi với Việt Nam.",
+                        "Những ai chủ trương tôn trọng chủ quyền, thiết lập và mở rộng quan hệ hữu nghị và hợp tác bình đẳng với Việt Nam.",
+                        "Những ai chủ trương thiết lập và mở rộng quan hệ hữu nghị và hợp tác bình đẳng, cùng có lợi với Việt Nam."],
+                    "A"],
+                ["Anh (Chị) cho biết quan điểm của Đảng và Nhà nước ta về đối tượng?",
+                    ["Bất kể thế lực nào có âm mưu chống phá mục tiêu của nước ta trong sự nghiệp xây dựng và bảo vệ Tổ quốc.",
+                        "Bất kể thế lực nào có âm mưu và hành động chống phá mục tiêu của nước ta trong sự nghiệp xây dựng và bảo vệ Tổ quốc.",
+                        "Bất kể thế lực nào có hành động chống phá mục tiêu của nước ta trong sự nghiệp xây dựng và bảo vệ Tổ quốc.",
+                        "Bất kể thế lực nào có âm mưu và hành động chống phá mục tiêu của nước ta trong sự nghiệp bảo vệ Tổ quốc."],
+                    "B"],
+                ["Anh (Chị) cho biết tệ nạn xã hội là gì?",
+                    ["Là hiện tượng xã hội bao gồm những hành vi đúng chuẩn mực xã hội, có tính phổ biến ảnh hưởng xấu về đạo đức và gây hậu quả không nghiêm trọng trong đời sống cộng đồng.",
+                        "Là hiện tượng xã hội bao gồm những hành vi ít sai lệch chuẩn mực, có tính phổ biến chưa ảnh hưởng xấu về đạo đức và gây hậu quả nghiêm trọng trong đời sống cộng đồng.",
+                        "Là hiện tượng xã hội bao gồm những hành vi sai lệch chuẩn mực xã hội, có tính phổ biến ảnh hưởng xấu về đạo đức và gây hậu quả nghiêm trọng trong đời sống cộng đồng.",
+                        "Là hiện tượng xã hội bao gồm những hành vi vi phạm chuẩn mực xã hội, có tính phổ biến ảnh hưởng xấu về đạo đức và gây hậu quả đặc biệt nghiêm trọng trong đời sống cộng đồng."],
+                    "C"],
+                ["Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin chiến tranh là gì?",
+                    ["Là hiện tượng chính trị xã hội có tính lịch sử.",
+                        "Là cuộc đấu tranh vũ trang có tổ chức giữa các giai cấp, nhà nước.",
+                        "Nhằm đạt mục đích chính trị nhất định.",
+                        "Cả A, B, C đều đúng."],
+                    "D"],
+                ["Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin nguyên nhân nào sinh ra chiến tranh?",
+                    ["Sự bùng nổ dân số.",
+                        "Chế độ tư hữu về tư liệu sản xuất và đối kháng giai cấp.",
+                        "Bản năng sinh vật của con người.",
+                        "Do định mệnh của loài người."],
+                    "B"],
+                ["Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin nguyên nhân sinh ra chiến tranh? (2)",
+                    ["Sự bùng nổ dân số.",
+                        "Do định mệnh của loài người.",
+                        "Bản năng sinh vật của con người.",
+                        "Sự xuất hiện và tồn tại của giai cấp và đối kháng giai cấp."],
+                    "D"],
+                ["Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin có mấy nguồn gốc sinh ra chiến tranh?",
+                    ["2",
+                        "3",
+                        "4",
+                        "5"],
+                    "A"],
+                ["Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin bản chất của Chiến tranh là gì?",
+                    ["Là bạo lực của giai cấp cầm quyền.",
+                        "Là nhiệm vụ bảo vệ Tổ quốc.",
+                        "Là lực lượng nòng cốt cho toàn dân đánh giặc.",
+                        "Là sự tiếp tục của chính trị bằng những biện pháp khác (cụ thể là bằng bạo lực)."],
+                    "D"],
+                ["Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin quân đội là gì?",
+                    ["Là công cụ bạo lực của giai cấp cầm quyền.",
+                        "Là lực lượng duy nhất có nhiệm vụ bảo vệ Tổ quốc.",
+                        "Là một tập đoàn người vũ trang, có tổ chức do nhà nước xây dựng.",
+                        "Là lực lượng phòng thủ dân sự."],
+                    "C"],
+                ["Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin nguồn gốc ra đời của quân đội?",
+                    ["Sự bùng nổ dân số.",
+                        "Do xã hội có đối kháng giai cấp.",
+                        "Chế độ tư hữu về tư liệu sản xuất và sự phân chia xã hội thành giai cấp đối kháng.",
+                        "Do định mệnh của loài người."],
+                    "C"],
+                ["Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin bản chất giai cấp của quân đội?",
+                    ["Là công cụ bạo lực và vũ trang của một giai cấp, nhà nước nhất định.",
+                        "Là lực lượng duy nhất có nhiệm vụ bảo vệ Tổ quốc.",
+                        "Là lực lượng nòng cốt cho toàn dân đánh giặc.",
+                        "Là lực lượng phòng thủ dân sự."],
+                    "A"],
+                ["Anh (Chị) cho biết Hồ Chí Minh đã khái quát bản chất của chủ nghĩa đế quốc bằng hình ảnh gì?",
+                    ["Con bạc thuộc hút máu.",
+                        "Con voi biết hút máu.",
+                        "Con đỉa biết hút máu.",
+                        "Con đỉa hai vòi."],
+                    "D"],
+                ["Anh (Chị) cho biết Hồ Chí Minh đã xác định tính chất xã hội của chiến tranh?",
+                    ["Chiến tranh chống xâm lược là chính nghĩa, chiến tranh xâm lược là phi nghĩa.",
+                        "Chiến tranh chống bạo lực cách mạng.",
+                        "Chiến tranh chống bạo lực phản cách mạng.",
+                        "Là chiến tranh toàn dân, lực lượng vũ trang là nòng cốt."],
+                    "A"],
+                ["Anh (Chị) cho biết tư tưởng Hồ Chí Minh về chiến tranh giải phóng dân tộc của nhân dân ta là?",
+                    ["Chiến tranh chống xâm lược là chính nghĩa.",
+                        "Chiến tranh nhân dân dưới sự lãnh đạo của Đảng Cộng sản Việt Nam.",
+                        "Cuộc chiến tranh chống bạo lực phản cách mạng.",
+                        "Cuộc chiến tranh toàn dân, lực lượng vũ trang là nòng cốt."],
+                    "B"],
+                ["Anh (Chị) cho biết tư tưởng Hồ Chí Minh về quá trình xây dựng, chiến đấu và trưởng thành của Quân đội ta luôn luôn gắn liền với?",
+                    ["Chiến tranh chống xâm lược, dưới sự lãnh đạo của Đảng Cộng sản Việt Nam.",
+                        "Chiến tranh nhân dân dưới sự lãnh đạo của Đảng Cộng sản Việt Nam.",
+                        "Phong trào cách mạng của quần chúng, với các cuộc chiến tranh giải phóng dân tộc, bảo vệ Tổ quốc XHCN.",
+                        "Cuộc chiến tranh nhân dân, toàn dân toàn diện."],
+                    "C"],
+                ["Anh (Chị) cho biết tư tưởng Hồ Chí Minh về bản chất của Quân đội nhân dân Việt Nam?",
+                    ["Quân đội nhân dân Việt Nam mang bản chất của các tầng lớp nhân dân Việt Nam.",
+                        "Quân đội nhân dân Việt Nam mang bản chất của nhân dân lao động Việt Nam.",
+                        "Quân đội nhân dân Việt Nam mang bản chất của đội ngũ trí thức Việt Nam.",
+                        "Quân đội nhân dân Việt Nam mang bản chất của giai cấp công nhân Việt Nam."],
+                    "D"],
+                ["Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin về bảo vệ Tổ quốc XHCN?",
+                    ["Bảo vệ Tổ quốc XHCN là một tất yếu khách quan.",
+                        "Bảo vệ Tổ quốc XHCN là nghĩa vụ, trách nhiệm của toàn dân tộc, toàn thể giai cấp công nhân và nhân dân lao động.",
+                        "Bảo vệ Tổ quốc XHCN, phải thường xuyên tăng cường tiềm lực quốc phòng gắn với phát triển kinh tế, xã hội.",
+                        "Cả ý A, B, C đều đúng."],
+                    "D"],
+                ["Anh (Chị) cho biết tư tưởng Hồ Chí Minh về bảo vệ Tổ quốc XHCN?",
+                    ["Mục tiêu bảo vệ Tổ quốc là độc lập dân tộc và CNXH, là nghĩa vụ và trách nhiệm của mọi công dân.",
+                        "Sức mạnh bảo vệ Tổ quốc là sức mạnh tổng hợp của cả dân tộc, cả nước, kết hợp với sức mạnh thời đại.",
+                        "Đảng Cộng sản Việt Nam lãnh đạo sự nghiệp bảo vệ Tổ quốc Việt Nam XHCN.",
+                        "Cả ý A, B, C đều đúng."],
+                    "D"],
+                ["Anh (Chị) cho sinh viên có mấy bài trắc nghiệm trong học tập và sau khi hoàn thành khóa học giáo dục QP, AN?",
+                    ["3",
+                        "5",
+                        "6",
+                        "7"],
+                    "C"],
+                ["Anh (Chị) chọn câu trả lời sai. Tư tưởng Hồ Chí Minh về bảo vệ Tổ quốc XHCN?",
+                    ["Bảo vệ Tổ quốc là tất yếu khách quan.",
+                        "Mục tiêu là bảo vệ độc lập dân tộc và CNXH.",
+                        "Bảo vệ Tổ quốc là trách nhiệm của quân đội và công an.",
+                        "Sức mạnh bảo vệ Tổ quốc là sức mạnh tổng hợp của cả dân tộc, cả nước, kết hợp với sức mạnh thời đại."],
+                    "C"],
+                ["Anh (Chị) cho biết tư tưởng Hồ Chí Minh về mục tiêu bảo vệ Tổ quốc là của ai?",
+                    ["Là nghĩa vụ và trách nhiệm của mọi công dân.",
+                        "Là của Quân đội nhân dân và Công an nhân dân.",
+                        "Là của lực lượng vũ trang nhân dân.",
+                        "Là của dân quân tự vệ và dự bị động viên trên cả nước."],
+                    "A"],
+                ["Anh (Chị) cho biết câu nói “Các vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước” là của ai, nói vào thời gian nào?",
+                    ["Của Chủ tịch Hồ Chí Minh, nói vào ngày 19/12/1947.",
+                        "Của Chủ tịch Tôn Đức Thắng, nói vào ngày 19/12/1946.",
+                        "Của Chủ tịch Hồ Chí Minh, nói vào ngày 19/12/1946.",
+                        "Của Chủ tịch Tôn Đức Thắng, nói vào ngày 19/12/1947."],
+                    "C"],
+                ["Anh (Chị) cho biết vai trò lãnh đạo trong bảo vệ Tổ quốc xã hội chủ nghĩa thuộc về tổ chức nào?",
+                    ["Các đoàn thể, các tổ chức chính trị xã hội.",
+                        "Quần chúng nhân dân.",
+                        "Đảng Cộng sản Việt Nam.",
+                        "Hệ thống chính trị."],
+                    "C"]
+            ]
+        }
+            /* ,{ name: "Chuyên đề 2", firstPart: 54, partSize: 50, items: [ ... ] } */
+        ];
+
+        /* ============================================================
+   LOGIC
+   ============================================================ */
+        const KEY = "gdqp-an-quiz-v1";
+        const LETTERS = "ABCDEFGH";
+        const $ = (id) => document.getElementById(id);
+
+        const all = [];
+        const parts = [];
+        CHAPTERS.forEach((ch, ci) => {
+            const qs = ch.items.map((it, i) => ({
+                id: `${ci + 1}-${i + 1}`, n: i + 1, ch: ch.name,
+                q: it[0], o: it[1], a: it[2], alt: it[3] || ""
+            }));
+            all.push(...qs);
+            let s = 0, pi = 1;
+            while (s < qs.length) {
+                const size = pi === 1 ? ch.firstPart: ch.partSize;
+                const items = qs.slice(s, s + size);
+                parts.push({
+                    label: `${ch.name} · Part ${pi} (câu ${s + 1}–${s + items.length})`, items
+                });
+                s += size; pi++;
+            }
+        });
+
+        let store = loadStore();
+        let mode = "practice";
+        let list = [];
+        let idx = 0;
+        let revealed = new Set();
+        let draft = {};
+        let exam = {
+            list: [], sel: {}, done: false, score: 0
+        };
+
+        function loadStore() {
+            try {
+                const d = JSON.parse(localStorage.getItem(KEY));
+                if (d && d.ans && d.bm) return d;
+            } catch (e) {}
+            return {
+                ans: {},
+                bm: {},
+                last: ""
+            };
+        }
+        function save() {
+            try {
+                localStorage.setItem(KEY, JSON.stringify(store));
+            } catch (e) {}
+        }
+        const sortStr = (s) => [...s].sort().join("");
+        function right(q, sel) {
+            if (!sel) return false;
+            const s = sortStr(sel);
+            return s === sortStr(q.a) || (q.alt && s === sortStr(q.alt));
+        }
+        function norm(s) {
+            return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
+        }
+        function shuffle(a) {
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i],
+                    a[j]] = [a[j],
+                    a[i]];
+            }
+            return a;
+        }
+
+        function buildList(keepId) {
+            if (mode === "exam") {
+                list = exam.list;
+            } else {
+                const v = $("practicePartSelect").value;
+                let base = v === "all" ? all: parts[+v].items;
+                if (mode === "wrong") base = base.filter((q) => store.ans[q.id] && !store.ans[q.id].ok);
+                const f = $("filterSelect").value;
+                const s = norm($("searchInput").value);
+                list = base.filter((q) => {
+                    const a = store.ans[q.id];
+                    if (f === "correct" && !(a && a.ok)) return false;
+                    if (f === "wrong" && !(a && !a.ok)) return false;
+                    if (f === "unanswered" && a) return false;
+                    if (f === "bookmarked" && !store.bm[q.id]) return false;
+                    if (s) {
+                        const hay = norm(`cau ${q.n} ${q.q} ${q.o.join(" ")} ${q.a}`);
+                        return s.split(/\s+/).every((w) => hay.includes(w));
+                    }
+                    return true;
+                });
+            }
+            const k = keepId ? list.findIndex((q) => q.id === keepId): -1;
+            idx = k >= 0 ? k: 0;
+        }
+
+        function render() {
+            const isExam = mode === "exam";
+            $("totalCount").textContent = `${all.length} câu`;
+            $("scoreSummary").textContent = `${all.filter((x) => store.ans[x.id] && store.ans[x.id].ok).length} đúng`;
+
+            [["practiceModeBtn", "practice"], ["wrongModeBtn", "wrong"], ["examModeBtn", "exam"]].forEach(([id, m]) => {
+                $(id).classList.toggle("active", mode === m);
+                $(id).setAttribute("aria-selected", mode === m);
+            });
+            $("examSetup").classList.toggle("hidden",
+                !isExam);
+            $("searchInput").parentElement.classList.toggle("hidden",
+                isExam);
+            $("practicePartWrap").classList.toggle("hidden",
+                isExam);
+            $("filterWrap").classList.toggle("hidden",
+                isExam || mode === "wrong");
+            $("submitExamBtn").classList.toggle("hidden",
+                !(isExam && exam.list.length && !exam.done));
+
+            // tiến độ
+            let answered;
+            if (isExam) answered = list.filter((x) => exam.sel[x.id]).length;
+            else answered = list.filter((x) => store.ans[x.id]).length;
+            $("progressText").textContent = `${answered}/${list.length}`;
+            $("progressBar").style.width = list.length ? `${(answered / list.length) * 100}%`: "0";
+            $("modeLabel").textContent = isExam
+            ? (exam.list.length ? (exam.done ? "Thi thử · Đã nộp bài": "Thi thử · Đang làm bài"): "Thi thử"): mode === "wrong" ? "Ôn câu sai": "Luyện tập";
+
+            const q = list[idx];
+            const optsEl = $("options");
+            optsEl.innerHTML = "";
+            if (!q) {
+                $("questionIndex").textContent = "Câu 0";
+                $("questionText").textContent = isExam && !exam.list.length
+                ? 'Chọn Part rồi bấm "Bắt đầu thi thử".': mode === "wrong" ? "Chưa có câu sai nào trong phạm vi đã chọn.": "Không có câu hỏi phù hợp.";
+                ["questionNote",
+                    "feedback",
+                    "checkAnswerBtn"].forEach((id) => $(id).classList.add("hidden"));
+                $("bookmarkBtn").disabled = true;
+                ["prevBtn",
+                    "nextBtn",
+                    "randomBtn",
+                    "showAnswerBtn",
+                    "sidePrevBtn",
+                    "sideNextBtn"].forEach((id) => ($(id).disabled = true));
+                return;
+            }
+
+            $("bookmarkBtn").disabled = false;
+            const multi = q.a.length > 1;
+            const rec = store.ans[q.id];
+            let sel,
+            reveal;
+            if (isExam) {
+                sel = exam.sel[q.id] || "";
+                reveal = exam.done;
+            } else {
+                sel = draft[q.id] !== undefined ? draft[q.id]: rec ? rec.sel: "";
+                reveal = draft[q.id] === undefined && (!!rec || revealed.has(q.id));
+            }
+            const correctLetters = q.a + q.alt;
+
+            $("questionIndex").textContent = isExam
+            ? `Câu ${idx + 1}/${list.length}`: `Câu ${q.n} · ${idx + 1}/${list.length}`;
+            $("questionText").textContent = q.q + (multi ? "\n(Chọn nhiều đáp án)": "");
+            const bm = !!store.bm[q.id];
+            $("bookmarkBtn").textContent = bm ? "★": "☆";
+            $("bookmarkBtn").classList.toggle("active", bm);
+
+            q.o.forEach((text, i) => {
+                const L = LETTERS[i];
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "option";
+                b.dataset.k = L;
+                if (reveal) {
+                    if (correctLetters.includes(L)) b.classList.add("correct");
+                    else if (sel.includes(L)) b.classList.add("wrong");
+                } else if (sel.includes(L)) b.classList.add("selected");
+                const k = document.createElement("span"); k.className = "key"; k.textContent = L;
+                const t = document.createElement("span"); t.className = "text"; t.textContent = text;
+                b.append(k, t);
+                b.addEventListener("click", () => pick(L));
+                optsEl.appendChild(b);
+            });
+
+            // ghi chú
+            const notes = [];
+            if (q.alt && !multi) notes.push(`Lưu ý: đáp án ${q.a} và ${q.alt} có nội dung giống nhau, chọn đáp án nào cũng được tính đúng.`);
+            if (isExam && exam.done) notes.push(`Kết quả: ${exam.score}/${exam.list.length} câu đúng (${Math.round((exam.score / exam.list.length) * 100)}%). Dùng nút Trước/Tiếp để xem lại từng câu.`);
+            $("questionNote").textContent = notes.join("\n");
+            $("questionNote").classList.toggle("hidden", !notes.length);
+
+            // nút kiểm tra (nhiều đáp án)
+            $("checkAnswerBtn").classList.toggle("hidden", isExam || !multi || draft[q.id] === undefined);
+
+            // feedback
+            const fb = $("feedback");
+            const ans = `Đáp án đúng: ${q.a}${q.alt && !multi ? " hoặc " + q.alt: ""}`;
+            fb.className = "feedback hidden";
+            if (isExam) {
+                if (exam.done) {
+                    const ok = right(q, sel);
+                    fb.className = "feedback " + (ok ? "ok": "bad");
+                    fb.textContent = ok ? "Chính xác!": sel ? `Sai. ${ans}`: `Chưa làm. ${ans}`;
+                }
+            } else if (reveal) {
+                if (rec && draft[q.id] === undefined) {
+                    fb.className = "feedback " + (rec.ok ? "ok": "bad");
+                    fb.textContent = rec.ok ? "Chính xác!": `Sai. ${ans}`;
+                } else {
+                    fb.className = "feedback info";
+                    fb.textContent = ans;
+                }
+            }
+
+            // điều hướng
+            const atStart = idx === 0,
+            atEnd = idx === list.length - 1;
+            $("prevBtn").disabled = $("sidePrevBtn").disabled = atStart;
+            $("nextBtn").disabled = $("sideNextBtn").disabled = atEnd;
+            $("randomBtn").disabled = list.length < 2;
+            $("showAnswerBtn").disabled = isExam && !exam.done;
+
+            if (mode === "practice") {
+                store.last = q.id; save();
+            }
+        }
+
+        function pick(L) {
+            const q = list[idx];
+            if (!q) return;
+            const multi = q.a.length > 1;
+            if (mode === "exam") {
+                if (exam.done) return;
+                let s = exam.sel[q.id] || "";
+                s = multi ? (s.includes(L) ? s.replace(L, ""): s + L): L;
+                exam.sel[q.id] = sortStr(s);
+                render();
+                return;
+            }
+            if (multi) {
+                let s = draft[q.id] !== undefined ? draft[q.id]: store.ans[q.id] ? store.ans[q.id].sel: "";
+                s = s.includes(L) ? s.replace(L, ""): s + L;
+                draft[q.id] = sortStr(s);
+                render();
+            } else commit(q, L);
+        }
+        function commit(q, sel) {
+            store.ans[q.id] = {
+                sel,
+                ok: right(q, sel)
+            };
+            delete draft[q.id];
+            save();
+            render();
+        }
+
+        function go(i) {
+            if (!list.length) return;
+            idx = Math.max(0, Math.min(list.length - 1, i));
+            render();
+            window.scrollTo({
+                top: 0, behavior: "smooth"
+            });
+        }
+        function randomQ() {
+            if (list.length < 2) return;
+            let i;
+            do {
+                i = Math.floor(Math.random() * list.length);
+            } while (i === idx);
+            go(i);
+        }
+        function showAnswer() {
+            const q = list[idx];
+            if (!q || (mode === "exam" && !exam.done)) return;
+            delete draft[q.id];
+            revealed.add(q.id);
+            render();
+        }
+        function checkAnswer() {
+            const q = list[idx];
+            if (q && draft[q.id]) commit(q, draft[q.id]);
+        }
+
+        function setMode(m) {
+            mode = m;
+            buildList();
+            render();
+        }
+        function startExam() {
+            const p = parts[+$("examPartSelect").value];
+            if (!p) return;
+            exam = {
+                list: shuffle([...p.items]),
+                sel: {},
+                done: false,
+                score: 0
+            };
+            buildList();
+            render();
+            window.scrollTo({
+                top: 0, behavior: "smooth"
+            });
+        }
+        function submitExam() {
+            const un = exam.list.filter((q) => !exam.sel[q.id]).length;
+            if (un && !confirm(`Còn ${un} câu chưa làm. Vẫn nộp bài?`)) return;
+            let ok = 0;
+            exam.list.forEach((q) => {
+                const s = exam.sel[q.id] || "";
+                const r = right(q, s);
+                if (r) ok++;
+                if (s) store.ans[q.id] = {
+                    sel: s,
+                    ok: r
+                };
+            });
+            exam.score = ok;
+            exam.done = true;
+            save();
+            idx = 0;
+            render();
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+        function resetAll() {
+            if (!confirm("Xóa toàn bộ tiến độ (đáp án đã chọn và bookmark)?")) return;
+            store = {
+                ans: {},
+                bm: {},
+                last: ""
+            };
+            draft = {}; revealed = new Set();
+            exam = {
+                list: [],
+                sel: {},
+                done: false,
+                score: 0
+            };
+            save();
+            buildList();
+            render();
+        }
+
+        // ----- Khởi tạo -----
+        function init() {
+            const pSel = $("practicePartSelect"),
+            eSel = $("examPartSelect");
+            pSel.innerHTML = `<option value="all">Tất cả (${all.length} câu)</option>`;
+            parts.forEach((p, i) => {
+                pSel.insertAdjacentHTML("beforeend", `<option value="${i}">${p.label}</option>`);
+                eSel.insertAdjacentHTML("beforeend", `<option value="${i}">${p.label}</option>`);
+            });
+
+            $("practiceModeBtn").onclick = () => setMode("practice");
+            $("wrongModeBtn").onclick = () => setMode("wrong");
+            $("examModeBtn").onclick = () => setMode("exam");
+            $("searchInput").addEventListener("input", () => {
+                buildList(list[idx] && list[idx].id); render();
+            });
+            $("filterSelect").addEventListener("change", () => {
+                buildList(list[idx] && list[idx].id); render();
+            });
+            pSel.addEventListener("change", () => {
+                buildList(); render();
+            });
+            $("startExamBtn").onclick = startExam;
+            $("submitExamBtn").onclick = submitExam;
+            $("resetBtn").onclick = resetAll;
+            $("checkAnswerBtn").onclick = checkAnswer;
+            $("prevBtn").onclick = $("sidePrevBtn").onclick = () => go(idx - 1);
+            $("nextBtn").onclick = $("sideNextBtn").onclick = () => go(idx + 1);
+            $("randomBtn").onclick = randomQ;
+            $("showAnswerBtn").onclick = showAnswer;
+            $("bookmarkBtn").onclick = () => {
+                const q = list[idx];
+                if (!q) return;
+                if (store.bm[q.id]) delete store.bm[q.id]; else store.bm[q.id] = 1;
+                save();
+                render();
+            };
+            $("shortcutNoteToggle").onclick = () => {
+                const c = $("shortcutNote").classList.toggle("collapsed");
+                $("shortcutNoteToggle").textContent = c ? "Mở": "Thu gọn";
+                $("shortcutNoteToggle").setAttribute("aria-expanded", String(!c));
+            };
+
+            document.addEventListener("keydown", (e) => {
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                const tag = (e.target.tagName || "").toLowerCase();
+                if (tag === "input" || tag === "select" || tag === "textarea") return;
+                const k = e.key;
+                if (k === "ArrowLeft" || k === "1") {
+                    e.preventDefault(); go(idx - 1);
+                } else if (k === "ArrowRight" || k === "4") {
+                    e.preventDefault(); go(idx + 1);
+                } else if (k === "ArrowUp" || k === "2") {
+                    e.preventDefault(); randomQ();
+                } else if (k === "ArrowDown" || k === "3") {
+                    e.preventDefault(); showAnswer();
+                } else if (/^[a-hA-H]$/.test(k)) {
+                    const q = list[idx];
+                    if (q && LETTERS.indexOf(k.toUpperCase()) < q.o.length) pick(k.toUpperCase());
+                } else if (k === "Enter") {
+                    if (tag === "button") return; // để nút tự xử lý
+                    const q = list[idx];
+                    if (!q) return;
+                    if (mode !== "exam" && draft[q.id] !== undefined) checkAnswer();
+                    else if (mode === "exam" || store.ans[q.id] || revealed.has(q.id)) go(idx + 1);
+                }
+            });
+
+            buildList(store.last);
+            render();
+        }
+        init();
+    </script>
+</body>
+</html>
