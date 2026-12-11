@@ -602,12 +602,74 @@
             .actions {
                 grid-template-columns: 1fr
             }}
+/* ===== Responsive fixes ===== */
+@media (max-width:1400px) {
+            /* nút Quay lại nằm trong luồng trang, không đè lên tiêu đề */
+            .back-home {
+                position: static;
+                margin-bottom: 10px
+            }
+            .back-home:hover {
+                transform: none
+            }
+        }
+@media (max-width:1259px) {
+            /* không đủ lề hai bên: ẩn nút ‹ › nổi để không che nội dung */
+            .side-nav-button {
+                display: none
+            }
+        }
+@media (max-width:760px),(hover:none) and (pointer:coarse) {
+            /* thiết bị cảm ứng không dùng phím tắt */
+            .shortcut-note {
+                display: none
+            }
+        }
+@media (max-width:760px) {
+            /* tránh iOS tự phóng to khi chạm vào ô nhập */
+            .search input,.select-wrap select {
+                font-size: 16px
+            }
+            .question-head {
+                align-items: flex-start;
+                font-size: 14px
+            }
+            /* thanh điều hướng dính đáy màn hình, dễ bấm bằng ngón cái */
+            .actions {
+                position: sticky;
+                bottom: 0;
+                z-index: 15;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                margin: 14px -9px 0;
+                padding: 8px 9px calc(8px + env(safe-area-inset-bottom));
+                background: rgba(244,246,251,.96);
+                border-top: 1px solid var(--line);
+                backdrop-filter: blur(6px)
+            }
+            .actions button {
+                min-height: 44px;
+                padding: 8px 10px;
+                font-size: 14px
+            }
+        }
+@media (max-width:420px) {
+            .actions {
+                grid-template-columns: 1fr 1fr
+            }
+            #questionText {
+                font-size: 18px
+            }
+            .mode-tabs button {
+                padding: 10px 6px;
+                font-size: 14px
+            }
+        }
     </style>
 </head>
 <body>
-    <a href="./index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> <span>Quay lại</span></a>
-
     <main class="app">
+        <a href="./index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> <span>Quay lại</span></a>
         <header class="topbar">
             <div>
                 <p class="eyebrow">
@@ -632,7 +694,7 @@
                 <input id="searchInput" type="search" placeholder="Nhập từ khóa, đáp án, số câu..." autocomplete="off" />
             </label>
             <label id="practicePartWrap" class="select-wrap">
-                <span>Part luyện tập</span>
+                <span>Phần luyện tập</span>
                 <select id="practicePartSelect" aria-label="Chọn part luyện tập"></select>
             </label>
             <label class="select-wrap" id="filterWrap">
@@ -652,12 +714,12 @@
                 <span class="exam-setup-kicker">Chế độ kiểm tra</span>
                 <h2>Thi thử</h2>
                 <p>
-                    Làm toàn bộ câu hỏi trong Part đã chọn (thứ tự câu được xáo trộn). Part 1 có 54 câu, các Part còn lại 50 câu.
+                    Làm toàn bộ câu hỏi trong phần đã chọn (Học phần/Chuyên đề), thứ tự câu được xáo trộn.
                 </p>
             </div>
             <div class="exam-setup-controls">
                 <label class="select-wrap">
-                    <span>Part thi thử</span>
+                    <span>Phần thi thử</span>
                     <select id="examPartSelect" aria-label="Chọn part thi thử"></select>
                 </label>
                 <button id="startExamBtn" class="primary" type="button">Bắt đầu thi thử</button>
@@ -1366,8 +1428,734 @@
                         "Hệ thống chính trị."],
                     "C"]
             ]
+        },
+        {
+            name: "Chuyên đề 4",
+            firstPart: 54,
+            partSize: 50,
+            items: [
+                ["Tiềm lực quốc phòng – an ninh được thể hiện ở tất cả các lĩnh vực nhưng tập trung ở:",
+                    ["Tiềm lực chính trị, tinh thần, khoa học và công nghệ.",
+                        "Tiềm lực kinh tế, quân sự, an ninh.",
+                        "Tiềm lực công nghiệp quốc phòng, khoa học quân sự.",
+                        "Cả A và B."],
+                    "D"],
+                ["Xây dựng tiềm lực kinh tế của nền QPTD cần đặc biệt quan tâm nội dung nào?",
+                    ["Đẩy mạnh công nghiệp hóa hiện đại hóa đất nước.",
+                        "Phát triển toàn diện tất cả các ngành, các lĩnh vực kinh tế.",
+                        "Không ngừng cải thiện đời sống vật chất, tinh thần cho các lực lượng vũ trang.",
+                        "Có kế hoạch chuyển sản xuất từ thời bình sang thời chiến."],
+                    "A"],
+                ["Xây dựng tiềm lực khoa học công nghệ của nền quốc phòng toàn dân – an ninh nhân dân?",
+                    ["Tạo nên khả năng về vũ khí trang bị kỹ thuật để phòng thủ đất nước.",
+                        "Tạo khả năng về khoa học, công nghệ của quốc gia có thể khai thác, phục vụ QP-AN.",
+                        "Tạo nên khả năng huy động đội ngũ cán bộ khoa học phục vụ QP-AN.",
+                        "Tạo khả năng ứng dụng kết quả nghiên cứu khoa học công nghệ vào QP-AN."],
+                    "B"],
+                ["Tiềm lực chính trị, tinh thần trong nội dung xây dựng nền QP toàn dân – AN nhân dân là:",
+                    ["Chính trị, tinh thần của xã hội để thực hiện nhiệm vụ QP-AN.",
+                        "Chính trị, tinh thần chiến đấu chống quân xâm lược của nhân dân.",
+                        "Chính trị, tinh thần có thể huy động nhằm tạo thành sức mạnh để thực hiện nhiệm vụ quốc phòng – an ninh.",
+                        "Chính trị, tinh thần tiềm ẩn của nhân dân chưa được huy động để thực hiện nhiệm vụ quốc phòng – an ninh."],
+                    "C"],
+                ["Một trong các nội dung xây dựng nền quốc phòng toàn dân, an ninh nhân dân là:",
+                    ["Xây dựng thế trận quốc phòng toàn dân và chiến tranh nhân dân.",
+                        "Xây dựng thế trận quốc phòng, an ninh nhân dân.",
+                        "Xây dựng thế trận bố trí lực lượng quốc phòng toàn dân.",
+                        "Xây dựng thế trận quốc phòng hiện đại của các quân binh chủng."],
+                    "B"],
+                ["Một trong những nội dung xây dựng tiềm lực quân sự, an ninh là:",
+                    ["Kết hợp chặt chẽ xây dựng thế trận quốc phòng và chiến tranh nhân dân.",
+                        "Kết hợp chặt chẽ giữa chống thù trong và diệt giặc bên ngoài.",
+                        "Kết hợp chặt chẽ xây dựng thế trận an ninh nhân dân với chiến tranh nhân dân.",
+                        "Gắn công nghiệp hóa, hiện đại hóa đất nước với tăng cường vũ khí trang bị cho LLVT."],
+                    "D"],
+                ["Một trong những nội dung xây dựng thế trận QP toàn dân – AN nhân dân là:",
+                    ["Tổ chức phòng thủ dân sự, kết hợp cải tạo địa hình với xây dựng hạ tầng và các công trình QP-AN.",
+                        "Tổ chức phòng thủ dân sự bảo đảm an toàn cho người.",
+                        "Tổ chức phòng thủ dân sự, chủ động tiến công tiêu diệt địch.",
+                        "Tổ chức phòng thủ dân sự đảm bảo an toàn cho người và của cải vật chất."],
+                    "A"],
+                ["Lực lượng trong chiến tranh bảo vệ Tổ quốc gồm:",
+                    ["Lực lượng vũ trang gồm ba thứ quân.",
+                        "Lực lượng toàn dân lấy lực lượng vũ trang ba thứ quân làm nòng cốt.",
+                        "Lực lượng vũ trang ba thứ quân kết hợp các lực lượng vũ trang khác.",
+                        "Là sự phối hợp giữa các lực lượng."],
+                    "B"],
+                ["Lực lượng toàn dân trong chiến tranh nhân dân được tổ chức thành:",
+                    ["Lực lượng quân đội nhân dân và công an nhân dân.",
+                        "Lực lượng quân đội nhân dân và dân quân tự vệ.",
+                        "Lực lượng quần chúng rộng rãi và lực lượng quân sự.",
+                        "Lực lượng chiến đấu và lực lượng sản xuất."],
+                    "C"],
+                ["Một trong những mục đích của chiến tranh nhân dân Việt Nam là:",
+                    ["Bảo vệ vững chắc độc lập chủ quyền thống nhất toàn vẹn lãnh thổ.",
+                        "Bảo vệ lợi ích quốc gia dân tộc.",
+                        "Bảo vệ Đảng, Nhà nước, nhân dân và chế độ xã hội chủ nghĩa.",
+                        "Tất cả đều đúng."],
+                    "D"],
+                ["Quan điểm nào mang tính chủ đạo xuyên suốt trong quá trình tiến hành chiến tranh nhân dân là:",
+                    ["Kết hợp vừa kháng chiến vừa kiến quốc.",
+                        "Kết hợp chặt chẽ giữa đấu tranh quân sự với chính trị, ngoại giao.",
+                        "Toàn dân đánh giặc lấy lực lượng vũ trang làm nòng cốt.",
+                        "Chuẩn bị mọi mặt trong cả nước để đánh lâu dài."],
+                    "C"],
+                ["Điểm mạnh cơ bản của địch khi tiến hành chiến tranh xâm lược nước ta là:",
+                    ["Vũ khí trang bị tương đối hiện đại.",
+                        "Tiềm lực kinh tế, quân sự, khoa học quân sự rất lớn.",
+                        "Có lực lượng đồng minh tham gia.",
+                        "Có thể cấu kết với bọn phản động trong nước."],
+                    "B"],
+                ["Chiến tranh nhân dân bảo vệ Tổ quốc của nhân dân ta có mấy tính chất?",
+                    ["Có 6 tính chất.",
+                        "Có 5 tính chất.",
+                        "Có 4 tính chất.",
+                        "Có 3 tính chất."],
+                    "D"],
+                ["Quan điểm thực hiện toàn dân đánh giặc trong chiến tranh nhân dân bảo vệ Tổ quốc có nghĩa là:",
+                    ["Là điều kiện để mỗi người dân được tham gia đánh giặc, giữ nước.",
+                        "Là điều kiện để phát huy cao nhất yếu tố con người trong chiến tranh.",
+                        "Là điều kiện phát huy cao nhất sức mạnh tổng hợp trong cuộc chiến tranh.",
+                        "Là điều kiện để thực hiện đánh giặc rộng khắp."],
+                    "C"],
+                ["Có mấy quan điểm chính của Đảng ta về chiến tranh nhân dân?",
+                    ["Có 5 quan điểm.",
+                        "Có 4 quan điểm.",
+                        "Có 6 quan điểm.",
+                        "Có 7 quan điểm."],
+                    "C"],
+                ["Trong bốn mặt trận sau, mặt trận nào có ý nghĩa quyết định trong chiến tranh?",
+                    ["Mặt trận kinh tế.",
+                        "Mặt trận quân sự.",
+                        "Mặt trận ngoại giao.",
+                        "Mặt trận chính trị."],
+                    "B"],
+                ["Theo quan điểm của Đảng ta, yếu tố quyết định thắng lợi trên chiến trường là:",
+                    ["Vũ khí trang thiết bị hiện đại.",
+                        "Vũ khí hiện đại, nghệ thuật tác chiến cao.",
+                        "Con người và vũ khí, con người là quyết định nhất.",
+                        "Vũ khí hiện đại và người chỉ huy giỏi."],
+                    "C"],
+                ["Đối tượng của chiến tranh nhân dân bảo vệ Tổ quốc Việt Nam XHCN là:",
+                    ["Chủ nghĩa đế quốc và chủ nghĩa ly khai.",
+                        "Chủ nghĩa đế quốc và các thế lực phản động.",
+                        "Các thế lực phản cách mạng trong và ngoài nước.",
+                        "Các thế lực phản cách mạng trong và ngoài nước."],
+                    "B"],
+                ["Trong chiến tranh nhân dân, điểm yếu cơ bản của kẻ thù là:",
+                    ["Không biết được địa hình thời tiết của ta.",
+                        "Cuộc chiến tranh phi nghĩa bị loài người phản đối.",
+                        "Không phát huy được hiệu quả của vũ khí trang bị.",
+                        "Tất cả đều đúng."],
+                    "B"]
+            ]
+        },
+        {
+            name: "Chuyên đề 5",
+            firstPart: 54,
+            partSize: 50,
+            items: [
+                ["Những quan điểm, nguyên tắc cơ bản xây dựng lực lượng vũ trang nhân dân trong thời kì mới?",
+                    ["Giữ vững và tăng cường sự lãnh đạo của Đảng Cộng sản Việt Nam đối với lực lượng vũ trang nhân dân.",
+                        "Xây dựng lực lượng vũ trang chuyên nghiệp.",
+                        "Lấy chất lượng là chính, lấy xây dựng chính trị làm cơ sở.",
+                        "Cả A và C đều đúng."],
+                    "D"],
+                ["Phương hướng chung xây dựng lực lượng vũ trang nhân dân trong giai đoạn mới được Đại hội lần thứ XIII của Đảng và Nghị quyết Đại hội lần thứ XI Đảng bộ Quân đội xác định?",
+                    ["Phấn đấu từ năm 2025 xây dựng Quân đội và công an hiện đại, thực hiện tốt vai trò nòng cốt trong xây dựng nền quốc phòng toàn dân; xây dựng lực lượng DBĐV hùng hậu với chất lượng ngày càng cao, DQTV vững mạnh, rộng khắp.",
+                        "Phấn đấu từ năm 2030 xây dựng Quân đội và công an hiện đại, thực hiện tốt vai trò nòng cốt trong xây dựng nền quốc phòng toàn dân; xây dựng lực lượng DBĐV hùng hậu với chất lượng ngày càng cao, DQTV vững mạnh, rộng khắp.",
+                        "Phấn đấu từ năm 2045 xây dựng Quân đội và công an hiện đại, thực hiện tốt vai trò nòng cốt trong xây dựng nền quốc phòng toàn dân; xây dựng lực lượng DBĐV hùng hậu với chất lượng ngày càng cao, DQTV vững mạnh, rộng khắp.",
+                        "Cả A, B và C đều sai."],
+                    "B"],
+                ["Phương hướng cụ thể xây dựng lực lượng vũ trang nhân dân trong giai đoạn mới xác định mục tiêu nào sau đây đúng?",
+                    ["Đến năm 2025, Quân đội và công an cơ bản hoàn thành việc điều chỉnh tổ chức biên chế theo hướng tinh, gọn, mạnh.",
+                        "Đến năm 2030 xây dựng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại.",
+                        "Đến năm 2045 xây dựng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại.",
+                        "Cả A và B đều đúng."],
+                    "D"],
+                ["Xây dựng Quân đội, công an tinh nhuệ trên các lĩnh vực?",
+                    ["Chính trị, tư tưởng, công tác huấn luyện.",
+                        "Chính trị, quân sự, hậu cần.",
+                        "Chính trị, quân sự, hậu cần kỹ thuật.",
+                        "Chính trị, tổ chức, kỹ chiến thuật."],
+                    "D"],
+                ["Vấn đề quan trọng nhất trong xây dựng lực lượng vũ trang nhân dân là?",
+                    ["Phát triển số lượng, chất lượng Đảng viên trong lực lượng vũ trang.",
+                        "Xây dựng đội ngũ cán bộ làm công tác chính trị trong lực lượng vũ trang.",
+                        "Giáo dục chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh.",
+                        "Giữ vững nguyên tắc Đảng lãnh đạo lực lượng vũ trang."],
+                    "D"],
+                ["Mục tiêu xây dựng Quân đội đến năm 2030 được Đại hội lần thứ XIII của Đảng xác định?",
+                    ["Xây dựng Quân đội nhân dân cách mạng, chính quy, hiện đại; vững mạnh về chính trị, tư tưởng, đạo đức, tổ chức và cán bộ.",
+                        "Xây dựng Quân đội nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại; vững mạnh về chính trị, tổ chức.",
+                        "Xây dựng Quân đội nhân dân cách mạng, chính quy, hiện đại; vững mạnh về chính trị, tư tưởng, đạo đức.",
+                        "Xây dựng Quân đội nhân dân cách mạng, chính quy, tinh nhuệ, từng bước hiện đại."],
+                    "A"],
+                ["Trong phương hướng cụ thể xây dựng Quân đội “cách mạng, chính quy, tinh nhuệ, từng bước hiện đại” đâu là nội dung cơ bản hàng đầu?",
+                    ["Xây dựng Quân đội hiện đại.",
+                        "Xây dựng Quân đội chính quy.",
+                        "Xây dựng Quân đội tinh nhuệ.",
+                        "Xây dựng Quân đội cách mạng."],
+                    "D"],
+                ["Đảng Cộng sản Việt Nam lãnh đạo lực lượng vũ trang nhân dân theo nguyên tắc?",
+                    ["Tuyệt đối, toàn diện, lãnh đạo về chính trị là quyết định.",
+                        "Trực tiếp, tuyệt đối và toàn diện.",
+                        "Tuyệt đối, toàn diện trên mọi lĩnh vực.",
+                        "Tuyệt đối, trực tiếp về mọi mặt."],
+                    "D"],
+                ["Nội dung cơ bản hàng đầu trong phương hướng xây dựng Quân đội?",
+                    ["Xây dựng quân đội hiện đại.",
+                        "Xây dựng quân đội tinh nhuệ.",
+                        "Xây dựng quân đội chính quy.",
+                        "Xây dựng quân đội cách mạng."],
+                    "D"],
+                ["Theo tư tưởng Hồ Chí Minh, Quân đội nhân dân Việt Nam có những chức năng gì?",
+                    ["Chiến đấu, sẵn sàng chiến đấu.",
+                        "Chiến đấu, công tác, lao động sản xuất.",
+                        "Chiến đấu, lao động, sản xuất, tuyên truyền.",
+                        "Chiến đấu và tham gia giữ gìn hòa bình khu vực."],
+                    "B"],
+                ["Lực lượng vũ trang nhân dân Việt Nam?",
+                    ["Là các tổ chức vũ trang và bán vũ trang của nhân dân Việt Nam.",
+                        "Là Quân đội nhân dân Việt Nam.",
+                        "Là công an nhân dân Việt Nam.",
+                        "Là Quân đội và công an."],
+                    "A"],
+                ["Có bao nhiêu đặc điểm liên quan đến xây dựng lực lượng vũ trang nhân dân?",
+                    ["Có 3 đặc điểm.",
+                        "Có 4 đặc điểm.",
+                        "Có 5 đặc điểm.",
+                        "Có 7 đặc điểm."],
+                    "B"],
+                ["Lực lượng vũ trang nhân dân Việt Nam trong bảo vệ Tổ quốc có vị trí?",
+                    ["Là lực lượng xung kích trong các nhiệm vụ.",
+                        "Là lực lượng nòng cốt của quốc phòng toàn dân và chiến tranh nhân dân.",
+                        "Là lực lượng chủ yếu của sự nghiệp bảo vệ Tổ quốc.",
+                        "Là lực lượng quyết định của sự nghiệp bảo vệ Tổ quốc."],
+                    "B"],
+                ["Một trong những quan điểm của Đảng về xây dựng lực lượng vũ trang nhân dân là?",
+                    ["Phát huy truyền thống dân tộc để xây dựng lực lượng vũ trang nhân dân.",
+                        "Độc lập tự chủ để phát triển lực lượng vũ trang nhân dân.",
+                        "Tự lực, tự cường xây dựng lực lượng vũ trang nhân dân.",
+                        "Phát huy nội lực kết hợp sức mạnh thời đại."],
+                    "C"],
+                ["Cơ quan quản lý lực lượng vũ trang nhân dân?",
+                    ["Quân đội, công an nhân dân.",
+                        "Nhà nước cộng hòa xã hội chủ nghĩa Việt Nam.",
+                        "Đảng cộng sản Việt Nam.",
+                        "Chính quyền địa phương các cấp."],
+                    "B"],
+                ["Phương hướng xây dựng Quân đội nhân dân hiện nay?",
+                    ["Xây dựng Quân đội nhân dân cách mạng, chính quy, hiện đại có tính quốc tế vô sản.",
+                        "Xây dựng Quân đội nhân dân cách mạng, chính quy, từng bước hiện đại.",
+                        "Xây dựng Quân đội nhân dân cách mạng, chính quy, tinh nhuệ, từng bước hiện đại.",
+                        "Xây dựng Quân đội nhân dân chính quy, tinh nhuệ, từng bước hiện đại."],
+                    "C"],
+                ["Yếu tố nào sau đây quyết định đến sức mạnh của lực lượng vũ trang?",
+                    ["Chính trị tinh thần.",
+                        "Vũ khí trang bị.",
+                        "Chỉ huy tác chiến.",
+                        "Kinh tế."],
+                    "A"]
+            ]
+        },
+        {
+            name: "Chuyên đề 6",
+            firstPart: 54,
+            partSize: 50,
+            items: [
+                ["Điền vào (…) để hoàn chỉnh nội dung: Trong mối quan hệ giữa kinh tế và quốc phòng thì yếu tố … suy đến cùng quyết định đến quốc phòng và an ninh.",
+                    ["Kinh tế.",
+                        "Văn hóa.",
+                        "Khoa học.",
+                        "Ngoại giao."],
+                    "A"],
+                ["Kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh được xác định là qui luật của",
+                    ["Chế độ xã hội chủ nghĩa.",
+                        "Mọi quốc gia có chủ quyền.",
+                        "Mọi quốc gia dân tộc có độc lập chủ quyền.",
+                        "Chế độ tư bản chủ nghĩa."],
+                    "C"],
+                ["Kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh trên từng vùng lãnh thổ, trên các địa bàn chiến lược, biên giới, biển, đảo, khu kinh tế, khu công nghiệp trọng điểm. Được xác định trong",
+                    ["Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ X.",
+                        "Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ XI.",
+                        "Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ XII.",
+                        "Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ XIII."],
+                    "D"],
+                ["Điền vào (…) để hoàn chỉnh nội dung: Để thực hiện thắng lợi hai nhiệm vụ chiến lược của cách mạng Việt Nam, chúng ta phải kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh trong một …",
+                    ["Chủ trương thống nhất.",
+                        "Qui hoạch thống nhất.",
+                        "Kế hoạch thống nhất.",
+                        "Chỉnh thể thống nhất."],
+                    "D"],
+                ["Trong kháng chiến chống thực dân Pháp, để thực hiện tốt sự kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh. Đảng ta đã đề ra một trong những chủ trương là:",
+                    ["Vừa kháng chiến, vừa kiến quốc.",
+                        "Vừa đánh, vừa đàm.",
+                        "Thóc không thiếu một cân, quân không thiếu một người.",
+                        "Tất cả cho tiền tuyến."],
+                    "A"],
+                ["Xây dựng chiến lược tổng thể kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh trong thời kì mới. Được xác định là một trong những:",
+                    ["Cơ sở lí luận.",
+                        "Nội dung.",
+                        "Giải pháp.",
+                        "Cơ sở thực tiễn."],
+                    "C"],
+                ["Kinh tế và quốc phòng có mối quan hệ chặt chẽ và tác động qua lại lẫn nhau, trong đó lĩnh vực nào sau đây giữ vai trò quyết định?",
+                    ["Kinh tế.",
+                        "Chính trị.",
+                        "Văn hóa.",
+                        "Quốc phòng."],
+                    "A"],
+                ["Một trong những giải pháp chủ yếu thực hiện kết hợp phát triển kinh tế, văn hóa, xã hội với quốc phòng và an ninh là:",
+                    ["Kết hợp trong chiến lược bảo vệ Tổ quốc.",
+                        "Kết hợp trong các ngành lĩnh vực chủ yếu.",
+                        "Kết hợp trong giao thông vận tải, bưu điện, y tế, khoa học, giáo dục và xây dựng cơ bản.",
+                        "Xây dựng chiến lược tổng thể kết hợp phát triển kinh tế, văn hóa, xã hội với quốc phòng và an ninh trong thời kỳ mới."],
+                    "D"],
+                ["Trong xây dựng các công trình quốc phòng, quân sự, phòng thủ dân sự, thiết bị chiến trường phải bảo đảm tính:",
+                    ["Cạnh tranh.",
+                        "Thị trường.",
+                        "Lưỡng dụng.",
+                        "Thẩm mỹ."],
+                    "C"],
+                ["Tăng cường sự lãnh đạo của Đảng và hiệu lực quản lý nhà nước của chính quyền các cấp trong thực hiện kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh. Được xác định là một trong những:",
+                    ["Cơ sở lí luận.",
+                        "Nội dung.",
+                        "Giải pháp.",
+                        "Cơ sở thực tiễn."],
+                    "C"],
+                ["Nơi có mật độ dân cư và tính chất đô thị hóa cao, gắn liền với các khu công nghiệp lớn, đặc khu kinh tế, các liên doanh có vốn đầu tư nước ngoài … Được xác định là một trong những:",
+                    ["Đặc điểm về khoa học công nghệ của vùng kinh tế biển đảo.",
+                        "Đặc điểm về an ninh của vùng kinh tế biên giới.",
+                        "Đặc điểm về quốc phòng của vùng kinh tế vùng núi.",
+                        "Đặc điểm về kinh tế của vùng kinh tế trọng điểm."],
+                    "D"],
+                ["Là địa bàn sinh sống chủ yếu của đồng bào dân tộc ít người, mật độ dân số thấp, kinh tế chậm phát triển, trình độ dân trí thấp, đời sống dân cư còn nhiều khó khăn. Được xác định là một trong những:",
+                    ["Đặc điểm của đồng bằng sông Cửu Long.",
+                        "Đặc điểm của các vùng miền.",
+                        "Đặc điểm của các dân tộc thiểu số.",
+                        "Đặc điểm của vùng núi, biên giới."],
+                    "D"],
+                ["Bồi dưỡng, nâng cao kiến thức, kinh nghiệm kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh cho các đối tượng. Được xác định là một trong những:",
+                    ["Cơ sở lí luận.",
+                        "Nội dung.",
+                        "Giải pháp.",
+                        "Cơ sở thực tiễn."],
+                    "C"],
+                ["Điền vào (…) để hoàn chỉnh nội dung: Gắn phát triển nông nghiệp với việc giải quyết tốt các vấn đề xã hội, xây dựng nông thôn mới bảo đảm an ninh lương thực và an ninh nông thôn, góp phần tạo thế trận phòng thủ, ….",
+                    ["“thế trận biển, đảo” vững chắc.",
+                        "“thế trận lòng dân” vững chắc.",
+                        "“thế trận an ninh nhân dân” vững chắc.",
+                        "“thế trận quốc phòng” vững chắc."],
+                    "B"],
+                ["Khi xây dựng bất cứ công trình nào, ở đâu, quy mô nào cũng phải tính đến yếu tố tự bảo vệ và có thể chuyển hóa phục vụ được cho cả quốc phòng, an ninh, cho phòng thủ tác chiến và phòng thủ dân sự. Được xác định là một trong những nội dung:",
+                    ["Kết hợp kinh tế với quốc phòng trong giao thông vận tải.",
+                        "Kết hợp kinh tế với quốc phòng trong xây dựng cơ bản.",
+                        "Kết hợp kinh tế với quốc phòng trong công nghiệp.",
+                        "Kết hợp kinh tế với quốc phòng trong bưu chính viễn thông."],
+                    "B"],
+                ["Trong quy hoạch, kế hoạch xây dựng các thành phố, các khu công nghiệp cần lựa chọn quy mô trung bình, bố trí phân tán, trải dài trên diện rộng, không nên xây dựng thành những siêu đô thị lớn. Để làm gì?",
+                    ["Để thuận lợi cho quản lý, giữ gìn an ninh chính trị trong thời bình và hạn chế hậu quả tiến công hỏa lực của địch khi có chiến tranh.",
+                        "Để thuận lợi cho quản lý, giữ gìn an ninh, thu hút các nhà đầu tư nước ngoài.",
+                        "Để thuận lợi cho quản lý, giữ gìn an ninh, khai thác tiềm năng của từng địa phương.",
+                        "Để thuận lợi cho quản lý, giữ gìn an ninh, điều chỉnh mật độ dân cư."],
+                    "A"],
+                ["Thực chất kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh nhằm:",
+                    ["Đẩy mạnh, thu hút nguồn vốn đầu tư từ nước ngoài.",
+                        "Tạo điều kiện thuận lợi cho doanh nghiệp nước ngoài đầu tư kinh tế.",
+                        "Xây dựng vùng kinh tế biên giới, biển, đảo của đất nước.",
+                        "Thực hiện thắng lợi hai nhiệm vụ chiến lược xây dựng và bảo vệ Tổ quốc."],
+                    "D"],
+                ["Đâu là một trong những nội dung của kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh?",
+                    ["Kết hợp trong xác định chiến lược phát triển kinh tế, văn hóa, xã hội.",
+                        "Xây dựng chiến lược tổng thể kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh trong thời kỳ mới.",
+                        "Tăng cường sự lãnh đạo của Đảng và hiệu lực quản lý Nhà nước của chính quyền các cấp trong thực hiện kết hợp phát triển kinh tế, văn hoá, xã hội với tăng cường quốc phòng an ninh.",
+                        "Bồi dưỡng nâng cao kiến thức, kinh nghiệm kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh cho các đối tượng."],
+                    "A"]
+            ]
+        },
+        {
+            name: "Chuyên đề 7",
+            firstPart: 54,
+            partSize: 50,
+            items: [
+                ["Em hãy cho biết quy luật tồn tại và phát triển của dân tộc Việt Nam là gì?",
+                    ["Chống kẻ thù.",
+                        "Chống thiên tai.",
+                        "Dựng nước đi đôi với giữ nước.",
+                        "Phát triển kinh tế."],
+                    "C"],
+                ["Em hãy cho biết chiến thắng nào của dân tộc ta đã chấm dứt hơn một nghìn năm Bắc thuộc, mở ra kỷ nguyên độc lập, tự chủ?",
+                    ["Chiến thắng trên sông Như Nguyệt của Lý Thường Kiệt năm 1077.",
+                        "Chiến thắng trên sông Bạch Đằng của Trần Hưng Đạo năm 1288.",
+                        "Chiến thắng trên sông Bạch Đằng của Ngô Quyền năm 938.",
+                        "Chiến thắng trên sông Bạch Đằng của Lê Hoàn năm 981."],
+                    "C"],
+                ["Em hãy cho biết nguyên nhân chủ yếu nào mà nước ta luôn bị các thế lực ngoại xâm nhòm ngó?",
+                    ["Do giàu có.",
+                        "Do đất rộng người đông.",
+                        "Do có nền văn hóa đa dạng.",
+                        "Do có vị trí chiến lược."],
+                    "D"],
+                ["Em hãy cho biết kẻ thù muốn xâm lược Việt Nam ta nhằm mục đích gì?",
+                    ["Đầu cầu để bành trướng khắp vùng Đông - Nam Á.",
+                        "Khu tự trị.",
+                        "Khu đặc quyền kinh tế.",
+                        "Tất cả đều đúng."],
+                    "A"],
+                ["Em hãy cho biết tư tưởng chỉ đạo tác chiến “Tiên phát chế nhân” ở nước ta do ai khởi xướng?",
+                    ["Trần Hưng Đạo.",
+                        "Nguyễn Trãi.",
+                        "Lý Thường Kiệt.",
+                        "Lê Hoàn."],
+                    "C"],
+                ["Em hãy cho biết quân, dân thời kỳ nào ở nước ta đã tổ chức cho toàn dân thực hiện kế “Thanh dã” (Thành không, nhà trống)?",
+                    ["Nhà Lý.",
+                        "Nhà Trần.",
+                        "Nhà Hồ.",
+                        "Nhà Hậu Lê."],
+                    "B"],
+                ["Em hãy cho biết lực lượng đánh giặc trong nghệ thuật chiến tranh nhân dân của ông, cha ta là lực lượng nào?",
+                    ["Lực lượng vũ trang.",
+                        "Toàn thể thanh niên.",
+                        "Toàn dân.",
+                        "Những người đủ tuổi quy định."],
+                    "C"],
+                ["Em hãy cho biết những chiến thắng trên sông Bạch Đằng, ông cha ta đã tận dụng hiện tượng tự nhiên gì để chống giặc?",
+                    ["Gió.",
+                        "Lốc xoáy.",
+                        "Thủy triều.",
+                        "Mưa."],
+                    "C"],
+                ["Em hãy cho biết tư tưởng chỉ đạo xuyên suốt trong nghệ thuật đánh giặc của dân tộc Việt Nam là gì?",
+                    ["Chủ động phòng thủ.",
+                        "Tích cực, chủ động tiến công.",
+                        "Nghi binh lừa địch.",
+                        "Đánh nhanh thắng nhanh."],
+                    "B"],
+                ["Em hãy cho biết kế sách cơ bản trong nghệ thuật đánh giặc của dân tộc Việt Nam là gì?",
+                    ["“Ngụ binh ư nông”.",
+                        "“Tiên phát chế nhân”.",
+                        "“Dĩ bất biến, ứng vạn biến”.",
+                        "“Khoan thư sức dân”."],
+                    "C"],
+                ["Em hãy cho biết trong chống giặc ngoại xâm, ông cha ta đã biết kết hợp chặt chẽ các mặt trận quân sự, chính trị, ngoại giao và binh vận nhằm mục đích gì?",
+                    ["Tạo niềm tin đánh giặc.",
+                        "Tạo động lực cho hậu phương.",
+                        "Tạo ra sức mạnh tổng hợp.",
+                        "Tạo ra thời gian và không gian chống giặc."],
+                    "C"],
+                ["Em hãy cho biết nghệ thuật quân sự Việt Nam từ khi có Đảng lãnh đạo đã có bước phát triển về chất so với nghệ thuật quân sự truyền thống, cơ sở nào quyết định điều đó?",
+                    ["Chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh.",
+                        "Đấu tranh quân sự, chính trị, ngoại giao và binh vận.",
+                        "Truyền thống đánh giặc, lấy ít địch nhiều, lấy yếu chống mạnh.",
+                        "Nghệ thuật vừa đánh vừa nghi binh và đánh vu hồi."],
+                    "A"],
+                ["Em hãy cho biết cơ sở hình thành nghệ thuật quân sự Việt Nam từ khi có Đảng lãnh đạo?",
+                    ["Tư tưởng quân sự Hồ Chí Minh.",
+                        "Truyền thống đánh giặc của tổ tiên.",
+                        "Chủ nghĩa Mác - Lênin về chiến tranh, quân đội và bảo vệ Tổ quốc.",
+                        "Tất cả đều đúng."],
+                    "D"],
+                ["Em hãy cho biết các bộ phận hợp thành nghệ thuật quân sự Việt Nam từ khi có Đảng lãnh đạo?",
+                    ["Chiến thuật; phương thức tiến hành chiến tranh và chiến lược quân sự.",
+                        "Chiến lược quân sự, nghệ thuật chiến dịch và chiến thuật.",
+                        "Phương châm tiến hành chiến tranh; chiến thuật và nghệ thuật chiến dịch.",
+                        "Nghệ thuật chiến dịch; phương thức tiến hành chiến tranh và chiến lược quân sự."],
+                    "B"],
+                ["Em hãy cho biết bộ phận nào đóng vai trò chủ đạo và quyết định nghệ thuật quân sự Việt Nam từ khi có Đảng lãnh đạo?",
+                    ["Chiến thuật.",
+                        "Phương châm và phương thức tiến hành chiến tranh.",
+                        "Chiến lược quân sự.",
+                        "Nghệ thuật chiến dịch."],
+                    "C"],
+                ["Em hãy cho biết Lý Thường Kiệt sử dụng biện pháp “Tiên phát chế nhân” nghĩa là?",
+                    ["Chuẩn bị chu đáo, chặn đánh địch từ khi mới xâm lược.",
+                        "Chuẩn bị thế trận phòng thủ, chống địch làm địch bị động.",
+                        "Chuẩn bị đầy đủ vũ khí trang bị để giành thế chủ động đánh địch.",
+                        "Chủ động tiến công trước để đẩy kẻ thù vào thế bị động."],
+                    "D"],
+                ["Em hãy cho biết một trong những nội dung nghệ thuật đánh giặc của ông cha ta là gì?",
+                    ["Lấy nhỏ địch lớn, lấy ít địch nhiều, lấy yếu địch mạnh.",
+                        "Lấy nhỏ đánh lớn, lấy ít đánh nhiều, lấy yếu đánh mạnh.",
+                        "Lấy nhỏ đánh lớn, lấy ít địch nhiều, lấy yếu chống mạnh.",
+                        "Lấy nhỏ thắng lớn, lấy ít thắng nhiều, lấy yếu thắng mạnh."],
+                    "C"],
+                ["Em hãy cho biết trong nghệ thuật kết hợp đấu tranh giữa các mặt trận thì chính trị được xác định?",
+                    ["Là mặt trận quan trọng nhất, chủ yếu nhất.",
+                        "Là mặt trận quyết định thắng lợi trực tiếp.",
+                        "Là cơ sở để tạo ra sức mạnh quân sự.",
+                        "Là mặt trận quyết định thắng lợi trực tiếp."],
+                    "C"],
+                ["Em hãy cho biết sau Cách mạng tháng 8 năm 1945 đối tượng tác chiến của quân và dân ta là?",
+                    ["Quân đội Anh, quân đội Tưởng.",
+                        "Quân đội Nhật, quân đội Pháp.",
+                        "Quân đội Nhật, quân đội Tưởng.",
+                        "Quân đội Pháp xâm lược."],
+                    "D"],
+                ["Em hãy cho biết khi Mỹ xâm lược Việt Nam, Đảng ta nhận định?",
+                    ["Mỹ rất giàu và rất mạnh.",
+                        "Mỹ giàu nhưng không mạnh.",
+                        "Mỹ không giàu nhưng rất mạnh.",
+                        "Mỹ tuy giàu nhưng rất yếu."],
+                    "B"],
+                ["Em hãy cho biết một số loại hình chiến dịch cơ bản trong nghệ thuật quân sự Việt Nam?",
+                    ["Chiến dịch tiến công, phản công, vận động, phục kích, tập kích.",
+                        "Chiến dịch tiến công, phản công, phòng ngự, phòng không, tiến công tổng hợp.",
+                        "Chiến dịch tiến công, phòng ngự, phục kích, tập kích.",
+                        "Chiến dịch tiến công, phục kích, phòng không, tiến công tổng hợp."],
+                    "D"],
+                ["Em hãy cho biết trong chiến dịch Điện Biên Phủ chúng ta đã thay đổi phương châm tác chiến, đó là?",
+                    ["Từ đánh lâu dài sang đánh nhanh, thắng nhanh.",
+                        "Từ đánh nhanh, thắng nhanh sang đánh lâu dài.",
+                        "Từ đánh lâu dài sang đánh chắc, tiến chắc.",
+                        "Từ đánh nhanh, thắng nhanh sang đánh chắc, tiến chắc."],
+                    "D"]
+            ]
+        },
+        {
+            name: "Chuyên đề 8",
+            firstPart: 54,
+            partSize: 50,
+            items: [
+                ["Em hãy cho biết có mấy yếu tố để cấu thành quốc gia?",
+                    ["2",
+                        "3",
+                        "4",
+                        "5"],
+                    "B"],
+                ["Em hãy cho biết lãnh thổ quốc gia Việt Nam có bao nhiêu vùng?",
+                    ["2",
+                        "3",
+                        "4",
+                        "5"],
+                    "C"],
+                ["Em hãy cho biết biên giới quốc gia của nước Cộng hòa xã hội chủ nghĩa Việt Nam “Là đường và mặt thẳng đứng theo đường đó để xác định giới hạn lãnh thổ đất liền, các đảo, các quần đảo trong đó có quần đảo Hoàng Sa và quần đảo Trường Sa, vùng biển, lòng đất, vùng trời của nước Cộng hoà xã hội chủ nghĩa Việt Nam” được thể hiện tại văn bản nào?",
+                    ["Luật Biên giới quốc gia năm 2003.",
+                        "Luật Biển Việt Nam năm 2012.",
+                        "Luật Biên phòng năm 2020.",
+                        "Luật Đất đai năm 2024."],
+                    "A"],
+                ["Em hãy cho biết biên giới quốc gia Việt Nam được xác định trên cơ sở pháp lý nào?",
+                    ["Biên giới quốc gia được xác định bằng văn bản ký kết giữa Việt Nam và các nước có chung đường biên giới và tuân thủ các điều ước quốc tế về biên giới trên đất liền và trên biển.",
+                        "Biên giới quốc gia được xác định bằng điều ước quốc tế mà Việt Nam ký kết hoặc gia nhập.",
+                        "Biên giới quốc gia được xác định bằng điều ước quốc tế mà Việt Nam ký kết hoặc gia nhập hoặc do pháp luật Việt Nam quy định.",
+                        "Biên giới quốc gia Việt Nam được pháp luật Việt Nam quy định."],
+                    "C"],
+                ["Em hãy cho biết biên giới quốc gia Việt Nam gồm mấy bộ phận?",
+                    ["3",
+                        "4",
+                        "5",
+                        "6"],
+                    "B"],
+                ["Em hãy cho biết khu vực biên giới Việt Nam gồm mấy khu vực?",
+                    ["5",
+                        "4",
+                        "3",
+                        "2"],
+                    "C"],
+                ["Em hãy cho biết khu vực biên giới trên không của Việt Nam có chiều rộng bao nhiêu kilômét?",
+                    ["08 kilômét",
+                        "10 kilômét",
+                        "12 kilômét",
+                        "14 kilômét"],
+                    "B"],
+                ["Em hãy cho biết khi phát hiện mốc quốc giới bị hư hại, bị mất, bị sai lệch vị trí làm chệch hướng đi của đường biên giới quốc gia, người phát hiện phải báo ngay cho cơ quan nào?",
+                    ["Báo ngay cho cơ quan Công an huyện biết.",
+                        "Báo ngay cho Bộ Chỉ huy Bộ đội Biên phòng biết.",
+                        "Báo ngay cho chính quyền địa phương biết.",
+                        "Báo ngay cho Bộ đội biên phòng, chính quyền địa phương, cơ quan nơi gần nhất biết."],
+                    "D"],
+                ["Em hãy cho biết từ viết tắt DOC là gì?",
+                    ["DOC là tên viết tắt tiếng Anh của Tuyên bố về cách ứng xử của các bên trên Biển Đông năm 2002.",
+                        "DOC là tên viết tắt tiếng Anh của quyền tài phán trên Biển Đông.",
+                        "DOC là tên viết tắt tiếng Anh của Bộ Quy tắc ứng xử ở Biển Đông.",
+                        "Tất cả đều sai."],
+                    "A"],
+                ["Em hãy cho biết tàu ngầm nước ngoài khi thực hiện quyền đi qua không gây hại trong lãnh hải Việt Nam phải tuân theo quy định nào?",
+                    ["Được phép đi ngầm nhưng phải báo cáo với chính quyền Việt Nam đường đi (hành trình), thời điểm qua lãnh hải Việt Nam.",
+                        "Được phép đi ngầm nhưng phải tuân theo quy định của pháp luật Việt Nam và điều ước quốc tế mà Việt Nam ký kết hoặc gia nhập.",
+                        "Phải tuân theo quy định của pháp luật Việt Nam và điều ước quốc tế mà Việt Nam ký kết hoặc gia nhập; phải đi nổi và treo cờ quốc tịch.",
+                        "Phải đi nổi và báo cáo với chính quyền Việt Nam đường đi (hành trình), thời điểm qua lãnh hải Việt Nam."],
+                    "C"],
+                ["Em hãy cho biết hiện nay huyện đảo Trường Sa thuộc quyền quản lý hành chính của tỉnh (thành phố) nào?",
+                    ["Tỉnh Bình Định.",
+                        "Tỉnh Khánh Hòa.",
+                        "Tỉnh Phú Yên.",
+                        "Thành phố Đà Nẵng."],
+                    "B"],
+                ["Em hãy cho biết vùng đặc quyền kinh tế của nước CHXHCN Việt Nam có chiều rộng bao nhiêu hải lý?",
+                    ["12 hải lý",
+                        "100 hải lý",
+                        "200 hải lý",
+                        "350 hải lý"],
+                    "C"],
+                ["Em hãy cho biết lãnh hải của nước CHXHCN Việt Nam rộng bao nhiêu hải lý?",
+                    ["8 hải lý",
+                        "10 hải lý",
+                        "12 hải lý",
+                        "14 hải lý"],
+                    "C"],
+                ["Em hãy cho biết bờ biển nước ta nằm ở phía nào của Biển Đông?",
+                    ["Phía Nam của Biển Đông.",
+                        "Phía Tây của Biển Đông.",
+                        "Phía Đông của Biển Đông.",
+                        "Phía Bắc của Biển Đông."],
+                    "B"],
+                ["Em hãy cho biết lãnh hải là gì?",
+                    ["Là vùng biển có chiều rộng 12 hải lý tính từ đường cơ sở ra phía biển.",
+                        "Là vùng biển có chiều rộng 12 hải lý tính từ bờ ra phía biển.",
+                        "Là vùng biển có chiều rộng 13 hải lý tính từ đường cơ sở ra phía biển.",
+                        "Là vùng biển có chiều rộng 14 hải lý tính từ đường cơ sở ra phía biển."],
+                    "A"],
+                ["Em hãy cho biết vùng nước lãnh hải của lãnh thổ quốc gia là gì?",
+                    ["Là vùng biển nằm bên ngoài và tiếp liền với vùng tiếp giáp lãnh hải.",
+                        "Là vùng biển có chiều rộng 12 hải lý tính từ đường cơ sở.",
+                        "Là vùng biển có chiều rộng 12 hải lý tính từ đường cơ sở vào trong.",
+                        "Là vùng biển nằm bên ngoài vùng nội thủy có chiều rộng 24 hải lý."],
+                    "B"],
+                ["Em hãy cho biết tàu thuyền của các quốc gia khác có được đi lại trong vùng lãnh hải của Việt Nam không?",
+                    ["Không được phép đi lại.",
+                        "Được phép đi lại tự do.",
+                        "Được phép đi lại khi Chính phủ Việt Nam cho phép.",
+                        "Được phép đi lại không gây hại."],
+                    "D"],
+                ["Em hãy cho biết thế nào là chủ quyền quốc gia?",
+                    ["Là quyền tối cao của một quốc gia trong phạm vi lãnh thổ của mình.",
+                        "Là quyền làm chủ một cách độc lập, toàn vẹn và đầy đủ về mọi mặt lập pháp, hành pháp và tư pháp.",
+                        "Là quyền thiêng liêng mọi vấn đề chính trị, kinh tế, văn hóa - xã hội do quốc gia quyết định.",
+                        "Là quyền tự quyết định mọi vấn đề đối nội, đối ngoại của quốc gia."],
+                    "B"],
+                ["Em hãy cho biết đặc trưng cơ bản, quan trọng nhất của một quốc gia là gì?",
+                    ["Chủ quyền lãnh thổ quốc gia.",
+                        "Chủ quyền quốc gia.",
+                        "Hòa bình, độc lập, tự chủ.",
+                        "Quyền lực cộng đồng."],
+                    "B"],
+                ["Em hãy cho biết biên giới quốc gia được cấu thành bởi bộ phận nào sau đây?",
+                    ["Biên giới quốc gia trên đất liền, biên giới quốc gia trên biển và trên không.",
+                        "Biên giới quốc gia trong lòng đất và biên giới quốc gia trên biển.",
+                        "Biên giới quốc gia trên không, biên giới quốc gia trên biển và trong lòng đất.",
+                        "Biên giới quốc gia trên đất liền, trên biển, trên không và trong lòng đất."],
+                    "D"]
+            ]
+        },
+        {
+            name: "Chuyên đề 9",
+            firstPart: 54,
+            partSize: 50,
+            items: [
+                ["Em hãy chọn ý đúng nhất. “Dân quân tự vệ” là gì?",
+                    ["Là lực lượng phòng thủ dân sự.",
+                        "Là một bộ phận của Quân đội nhân dân Việt Nam.",
+                        "Là lực lượng vũ trang quần chúng không thoát ly sản xuất, công tác.",
+                        "Là một bộ phận của lực lượng vũ trang không thoát ly sản xuất, công tác."],
+                    "C"],
+                ["Em hãy chọn ý đúng nhất. “Đặc điểm của dân quân tự vệ”?",
+                    ["Là lực lượng phòng thủ dân sự.",
+                        "Là lực lượng vũ trang quần chúng ở địa phương.",
+                        "Là lực lượng vũ trang chuyên nghiệp.",
+                        "Là một bộ phận của quân đội."],
+                    "B"],
+                ["Độ tuổi tham gia dân quân tự vệ?",
+                    ["Nam từ đủ 18 đến hết 45 tuổi, nữ từ đủ 18 đến hết 40 tuổi, phẩm chất chính trị tốt.",
+                        "Nam 18 đến hết 45 tuổi, nữ 18 đến hết 40 tuổi, phẩm chất chính trị tốt.",
+                        "Nam đủ 18 đến 45 tuổi, nữ đủ 18 đến 40 tuổi, phẩm chất chính trị tốt.",
+                        "Mọi công dân của nước Cộng hòa xã hội chủ nghĩa Việt Nam."],
+                    "A"],
+                ["Thời hạn phục vụ của dân quân thường trực là mấy năm?",
+                    ["2 năm",
+                        "3 năm",
+                        "4 năm",
+                        "5 năm"],
+                    "A"],
+                ["Lực lượng dân quân tự vệ được tổ chức gồm mấy thành phần?",
+                    ["3",
+                        "4",
+                        "5",
+                        "6"],
+                    "C"],
+                ["Ai lãnh đạo lực lượng dân quân tự vệ?",
+                    ["Đảng bộ các cấp.",
+                        "Giám đốc các doanh nghiệp, thủ trưởng các cơ quan.",
+                        "Chỉ huy quân sự các cấp.",
+                        "Chủ tịch Ủy ban nhân dân các cấp."],
+                    "A"],
+                ["Khi chưa có tổ chức Đảng, doanh nghiệp được xây dựng tự vệ thì do ai lãnh đạo?",
+                    ["Đảng ủy quân sự địa phương (cấp huyện, cấp tỉnh).",
+                        "Ủy ban nhân dân các cấp.",
+                        "Cấp ủy Đảng địa phương.",
+                        "Giám đốc doanh nghiệp."],
+                    "A"],
+                ["Hình thức tác chiến của dân quân tự vệ là?",
+                    ["Tác chiến theo đội hình chính quy.",
+                        "Tổ chức các chiến dịch lớn.",
+                        "Kìm giữ, tiêu hao, quấy rối địch.",
+                        "Tiến hành chiến tranh công nghệ cao."],
+                    "C"],
+                ["Vai trò của dân quân tự vệ trong khu vực phòng thủ?",
+                    ["Là lực lượng đầu tiên ngăn chặn, đánh trả địch.",
+                        "Là lực lượng phục vụ cho bộ đội chủ lực.",
+                        "Là lực lượng bảo đảm hậu cần cho bộ đội chủ lực.",
+                        "Là lực lượng hiệp đồng của bộ đội chủ lực."],
+                    "A"],
+                ["Khi doanh nghiệp chưa đủ điều kiện để xây dựng lực lượng tự vệ, giám đốc phải làm gì?",
+                    ["Cho nhân viên chờ đợi.",
+                        "Bảo đảm thời gian và kinh phí để nhân viên tham gia dân quân tại địa phương.",
+                        "Cho tự lo liệu việc tham gia dân quân tại địa phương.",
+                        "Không cho phép tham gia dân quân tại địa phương."],
+                    "B"],
+                ["Trong chống chiến tranh công nghệ cao, dân quân tự vệ có vai trò gì không?",
+                    ["Không còn tác dụng gì.",
+                        "Để răn đe địch.",
+                        "Càng quan trọng hơn.",
+                        "Vẫn như trước."],
+                    "C"],
+                ["Dân quân tự vệ mang bản chất giai cấp nào?",
+                    ["Mang bản chất giai cấp công nông.",
+                        "Mang bản chất giai cấp nông dân.",
+                        "Mang bản chất cách mạng.",
+                        "Mang bản chất giai cấp công nhân."],
+                    "D"],
+                ["Lực lượng quân nhân dự bị gồm?",
+                    ["Sĩ quan dự bị.",
+                        "Dân quân tự vệ.",
+                        "Quân nhân chuyên nghiệp và hạ sĩ quan, binh sĩ dự bị.",
+                        "Cả A và C đều đúng."],
+                    "D"],
+                ["Những quan điểm, nguyên tắc xây dựng lực lượng dự bị động viên?",
+                    ["Bảo đảm số lượng, chất lượng cao, xây dựng toàn diện nhưng có trọng tâm, trọng điểm.",
+                        "Phát huy sức mạnh tổng hợp cả hệ thống chính trị.",
+                        "Phải đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam.",
+                        "Cả 3 đều đúng."],
+                    "D"],
+                ["Xây dựng lực lượng dự bị động viên phải phát huy sức mạnh tổng hợp của…?",
+                    ["Mặt trận dân tộc thống nhất.",
+                        "Khối liên minh công nông và trí thức.",
+                        "Hệ thống chính trị.",
+                        "Cả hệ thống chính trị và khối đại đoàn kết toàn dân."],
+                    "D"],
+                ["Ngày truyền thống của lực lượng dân quân tự vệ?",
+                    ["26/3",
+                        "27/3",
+                        "28/3",
+                        "29/3"],
+                    "C"],
+                ["Ngày truyền thống của Quân đội nhân dân Việt Nam…?",
+                    ["19/12",
+                        "20/12",
+                        "21/12",
+                        "22/12"],
+                    "D"],
+                ["Việt Nam quyết định ngày Hội quốc phòng toàn dân là…?",
+                    ["22/12/1988",
+                        "22/12/1989",
+                        "22/12/1990",
+                        "22/12/1991"],
+                    "B"]
+            ]
         }
-            /* ,{ name: "Chuyên đề 2", firstPart: 54, partSize: 50, items: [ ... ] } */
+            /* ,{ name: "Chuyên đề 10", firstPart: 54, partSize: 50, items: [ ... ] } */
         ];
 
         /* ============================================================
@@ -1385,6 +2173,10 @@
                 q: it[0], o: it[1], a: it[2], alt: it[3] || ""
             }));
             all.push(...qs);
+            if (qs.length <= ch.firstPart) {
+                parts.push({ label: `${ch.name} (${qs.length} câu)`, items: qs });
+                return;
+            }
             let s = 0, pi = 1;
             while (s < qs.length) {
                 const size = pi === 1 ? ch.firstPart: ch.partSize;
@@ -1457,7 +2249,7 @@
                     if (f === "unanswered" && a) return false;
                     if (f === "bookmarked" && !store.bm[q.id]) return false;
                     if (s) {
-                        const hay = norm(`cau ${q.n} ${q.q} ${q.o.join(" ")} ${q.a}`);
+                        const hay = norm(`${q.ch} cau ${q.n} ${q.q} ${q.o.join(" ")} ${q.a}`);
                         return s.split(/\s+/).every((w) => hay.includes(w));
                     }
                     return true;
@@ -1502,7 +2294,7 @@
             if (!q) {
                 $("questionIndex").textContent = "Câu 0";
                 $("questionText").textContent = isExam && !exam.list.length
-                ? 'Chọn Part rồi bấm "Bắt đầu thi thử".': mode === "wrong" ? "Chưa có câu sai nào trong phạm vi đã chọn.": "Không có câu hỏi phù hợp.";
+                ? 'Chọn phần rồi bấm "Bắt đầu thi thử".': mode === "wrong" ? "Chưa có câu sai nào trong phạm vi đã chọn.": "Không có câu hỏi phù hợp.";
                 ["questionNote",
                     "feedback",
                     "checkAnswerBtn"].forEach((id) => $(id).classList.add("hidden"));
@@ -1531,7 +2323,7 @@
             const correctLetters = q.a + q.alt;
 
             $("questionIndex").textContent = isExam
-            ? `Câu ${idx + 1}/${list.length}`: `Câu ${q.n} · ${idx + 1}/${list.length}`;
+            ? `${q.ch} · Câu ${idx + 1}/${list.length}`: `${q.ch} · Câu ${q.n} · ${idx + 1}/${list.length}`;
             $("questionText").textContent = q.q + (multi ? "\n(Chọn nhiều đáp án)": "");
             const bm = !!store.bm[q.id];
             $("bookmarkBtn").textContent = bm ? "★": "☆";
@@ -1758,6 +2550,12 @@
                 $("shortcutNoteToggle").textContent = c ? "Mở": "Thu gọn";
                 $("shortcutNoteToggle").setAttribute("aria-expanded", String(!c));
             };
+
+            if (window.matchMedia("(max-width:1640px)").matches) {
+                $("shortcutNote").classList.add("collapsed");
+                $("shortcutNoteToggle").textContent = "Mở";
+                $("shortcutNoteToggle").setAttribute("aria-expanded", "false");
+            }
 
             document.addEventListener("keydown", (e) => {
                 if (e.ctrlKey || e.metaKey || e.altKey) return;
