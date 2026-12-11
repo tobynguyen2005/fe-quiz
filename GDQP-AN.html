@@ -2428,10 +2428,9 @@
         function go(i) {
             if (!list.length) return;
             idx = Math.max(0, Math.min(list.length - 1, i));
+            const y = window.scrollY;
             render();
-            window.scrollTo({
-                top: 0, behavior: "smooth"
-            });
+            window.scrollTo(0, y);
         }
         function randomQ() {
             if (list.length < 2) return;
