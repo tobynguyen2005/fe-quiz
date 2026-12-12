@@ -1663,7 +1663,13 @@
                         "Vũ khí trang bị.",
                         "Chỉ huy tác chiến.",
                         "Kinh tế."],
-                    "A"]
+                    "A"],
+                ["Một trong những quan điểm của Đảng về xây dựng lực lượng vũ trang nhân dân là? (2)",
+                    ["Xây dựng lực lượng vũ trang nhân dân lấy chất lượng là trọng tâm, lấy chính trị làm chủ yếu.",
+                        "Xây dựng lực lượng vũ trang nhân dân lấy chất lượng là chính, lấy xây dựng chính trị làm cơ sở.",
+                        "Xây dựng lực lượng vũ trang nhân dân toàn diện cả về số lượng và chất lượng.",
+                        "Xây dựng lực lượng vũ trang nhân dân toàn diện, tập trung xây dựng Quân đội."],
+                    "B"]
             ]
         },
         {
@@ -2241,6 +2247,7 @@
         }
 
         function buildList(keepId) {
+            seenRandom = new Set();
             if (mode === "exam") {
                 list = exam.list;
             } else {
@@ -2432,13 +2439,24 @@
             render();
             window.scrollTo(0, y);
         }
+        // Random: ưu tiên câu chưa làm; hết câu chưa làm thì lấy câu chưa xem trong lượt này
+        let seenRandom = new Set();
+        function isDone(q) {
+            if (mode === "exam") return !!exam.sel[q.id];
+            return !!store.ans[q.id] || revealed.has(q.id);
+        }
         function randomQ() {
             if (list.length < 2) return;
-            let i;
-            do {
-                i = Math.floor(Math.random() * list.length);
-            } while (i === idx);
-            go(i);
+            const cur = list[idx];
+            if (cur) seenRandom.add(cur.id);
+            const others = list.map((q, i) => i).filter((i) => i !== idx);
+            let pool = (mode === "exam" && exam.done) ? []: others.filter((i) => !isDone(list[i]));
+            if (!pool.length) pool = others.filter((i) => !seenRandom.has(list[i].id));
+            if (!pool.length) {
+                seenRandom = new Set(cur ? [cur.id]: []);
+                pool = others;
+            }
+            go(pool[Math.floor(Math.random() * pool.length)]);
         }
         function showAnswer() {
             const q = list[idx];
